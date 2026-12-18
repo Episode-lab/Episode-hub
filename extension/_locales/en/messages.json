@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "Episode Hub: ask all"
+  },
+  "description": {
+    "message": "Ask several AI chats one question at once. The lead chat compares the answers and writes a summary."
+  },
+  "open": {
+    "message": "Open Episode Hub chats"
+  }
+}
