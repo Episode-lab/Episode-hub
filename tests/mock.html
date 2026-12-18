@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><title>Mock</title>
+<style>#log{height:300px;overflow:auto}.box,textarea{box-sizing:border-box;width:600px;max-width:100%}.box{min-height:40px;border:1px solid}</style>
+<div id="log"></div><div id="c"></div>
+<script>
+// Макет чата. Порт задаёт поведение: 1 = contenteditable + Enter, 2 = textarea + кнопка, 3 = textarea, всегда ошибается на первом шаге
+const kind = +location.port % 10, log = document.getElementById('log'), c = document.getElementById('c');
+let id = location.pathname.startsWith('/c/') ? location.pathname.slice(3) : null;
+let msgs = id ? JSON.parse(localStorage[id] || '[]') : [];
+if (location.pathname === '/virt') localStorage.virt = 1;
+if (location.pathname === '/copy') localStorage.copy = 1;
+let seen = !localStorage.virt || !document.hidden;   // как DeepSeek: в скрытой вкладке сообщений не видно
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { seen = true; draw(); } });
+if (location.pathname === '/lazy') localStorage.lazy = 1;
+let high = !localStorage.lazy;   // как DeepSeek: список строится, когда ResizeObserver сообщил высоту
+if (!high) new ResizeObserver(l => { if (l[0].contentRect.height) { high = true; draw(); } }).observe(log);
+const draw = () => { if (!seen || !high) return; log.replaceChildren(...msgs.map(m => { const d = document.createElement('div'); d.className = m.r === 'u' ? 'user-msg' : 'markdown'; d.innerText = m.t; return d; }));
+  if (localStorage.copy) for (const d of log.querySelectorAll('.markdown')) { const q = document.createElement('div'); q.className = 'actions'; q.textContent = [...log.querySelectorAll('.user-msg')].pop()?.innerText || ''; d.after(q); }   // как Gemini: копия вопроса после ответа
+};
+setTimeout(draw, 300);
+const read = () => kind === 1 ? box.innerText : box.value, clear = () => kind === 1 ? box.textContent = '' : box.value = '';
+let box, btn;
+if (kind === 1) { c.innerHTML = '<div class="box" contenteditable="true"></div>'; box = c.firstChild; box.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (!document.hidden) go(); }   /* скрытая вкладка не отправляет, как Gemini */  }; }
+else { c.innerHTML = '<textarea placeholder="Ask"></textarea><button aria-label="Send" disabled>→</button>'; box = c.firstChild; btn = c.lastChild; box.oninput = () => btn.disabled = !box.value; btn.onclick = go;
+  if (kind === 3) { btn.onclick = null; requestAnimationFrame(() => setTimeout(() => btn.onclick = press, 800)); } }   // кнопка «оживает» после кадра
+function solve(t) {
+  const users = msgs.filter(m => m.r === 'u').map(m => m.t).join('\n');
+  if (/=== (ОТВЕТ|ANSWER)/.test(t)) return 'ИТОГ по ответам: ' + (t.match(/осталось \d/g) || []).join(', ');
+  let n = 5; if (/отдал одно/.test(users)) n--; if (/потерялось/.test(users)) n--;
+  return (kind === 3 ? 'C' : 'B') + ': осталось ' + n + '; сообщений в сессии ' + msgs.filter(m => m.r === 'u').length;
+}
+// Скрытая вкладка копит нажатия и выполняет их все при показе, как Gemini
+const queued = [];
+function press() { if (localStorage.virt && document.hidden) queued.push(read()); else go(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) queued.splice(0).forEach(t => go(t)); });
+function go(saved) {
+  const t = (typeof saved === 'string' ? saved : read()).trim(); if (!t) return; clear(); if (btn) btn.disabled = true;
+  if (location.pathname === '/late') setTimeout(() => { msgs.unshift({ r: 'old', t: 'СТАРАЯ ПЕРЕПИСКА' }, { r: 'old', t: 'ещё СТАРАЯ' }); draw(); }, 500);   // как Muse: история приходит с задержкой
+  msgs.push({ r: 'u', t }); const full = solve(t), a = { r: 'a', t: '' };
+  if (!id) { id = Math.random().toString(36).slice(2); history.pushState({}, '', '/c/' + id); }
+  const stop = document.createElement('button'); stop.setAttribute('aria-label', 'Stop generating'); stop.textContent = '■'; c.append(stop);
+  setTimeout(() => { msgs.push(a); let i = 0;
+    if (localStorage.lazy) {   // как Mistral: по букве на таймер
+      const f = () => { i++; a.t = full.slice(0, i); draw(); if (i < full.length) setTimeout(f, 20); else { if (!Object.getOwnPropertyDescriptor(Document.prototype, 'hidden').get.call(document)) stop.remove(); /* в скрытой вкладке «Стоп» застревает */ localStorage[id] = JSON.stringify(msgs); } };
+      return f();
+    }
+    if (kind === 3) {   // как Gemini: текст дорисовывается по кадрам, а в скрытой вкладке кадров нет
+      const f = () => { i += 8; a.t = full.slice(0, i); draw(); if (i < full.length) requestAnimationFrame(f); else localStorage[id] = JSON.stringify(msgs); };
+      stop.remove(); return f();
+    }
+    const h = setInterval(() => { i += 8; a.t = full.slice(0, i); draw(); if (i >= full.length) { clearInterval(h); stop.remove(); localStorage[id] = JSON.stringify(msgs); } }, 300); }, 1200);
+  draw();
+}
+</script>
