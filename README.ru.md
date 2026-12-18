@@ -2,7 +2,24 @@
 
 [English](README.md) · Русский · [Приватность](PRIVACY.md) · [Отказ от ответственности](DISCLAIMER.md)
 
+![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.0-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
+
 Вы пишете вопрос в ведущем чате и нажимаете «Спросить всех». Расширение задаёт тот же вопрос ведомым чатам, собирает ответы и передаёт их ведущему. Ведущий пишет итог.
+
+**Отказ от ответственности.** Проект — эксперимент. Он предназначен для информации и личного некоммерческого использования, на ваш риск и под вашу ответственность. Правила некоторых чатов (ChatGPT, Claude, Gemini, Qwen) запрещают автоматическую отправку сообщений, и ваш аккаунт могут ограничить. Расширение не гарантирует результат, а ответы чатов могут быть неверными. См. [DISCLAIMER.md](DISCLAIMER.md).
+
+## Поддерживаемые чаты
+
+| Чат | Сайт |
+|---|---|
+| ChatGPT | chatgpt.com |
+| Claude | claude.ai |
+| Gemini | gemini.google.com |
+| Qwen | chat.qwen.ai |
+| DeepSeek | chat.deepseek.com |
+| Muse | muse.ai |
+| Свой чат | любой сайт чата, который вы добавите по адресу в панели |
+
 
 ## Установка
 Расширения нет в Chrome Web Store. Установите его вручную. Это занимает около двух минут, аккаунт не нужен.

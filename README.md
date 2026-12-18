@@ -2,14 +2,27 @@
 
 English · [Русский](README.ru.md) · [Privacy](PRIVACY.md) · [Disclaimer](DISCLAIMER.md)
 
+![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.0-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
+
 Episode Hub is a Chrome extension. You write a question in one chat (the leader) and press **Ask all**. The extension sends the same question to the other chats (the followers), collects their answers and passes them to the leader. The leader writes the final summary.
 
 It works in the browser, with the chat sites you are already signed in to. It needs no API keys and has no server.
 
-> **Experiment.** This project is for information and personal non-commercial use, at your own risk and responsibility. Some chat services (ChatGPT, Claude, Gemini, Qwen) forbid automated sending of messages. Your account may be limited. See [DISCLAIMER.md](DISCLAIMER.md).
+**Disclaimer.** This project is an experiment. It is provided for information and for personal, non-commercial use, at your own risk and responsibility. Some chat services (ChatGPT, Claude, Gemini, Qwen) forbid automated sending of messages in their terms, and your account may be limited. The extension does not guarantee any result, and the chats' answers may be wrong. See [DISCLAIMER.md](DISCLAIMER.md).
 
 ## Supported chats
-ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse. Chrome 116 or newer, on a computer (not on Android).
+
+| Chat | Site |
+|---|---|
+| ChatGPT | chatgpt.com |
+| Claude | claude.ai |
+| Gemini | gemini.google.com |
+| Qwen | chat.qwen.ai |
+| DeepSeek | chat.deepseek.com |
+| Muse | muse.ai |
+| Your own | any chat site that you add by its address in the panel |
+
+Chrome 116 or newer, on a computer (not on Android).
 
 ## Install
 The extension is not in the Chrome Web Store. Install it by hand. It takes about two minutes and needs no account.
