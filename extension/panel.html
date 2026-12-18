@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Episode Hub</title><link rel="icon" type="image/png" href="icons/48.png"><link rel="stylesheet" href="panel.css"></head>
+<body>
+<div class="lang" role="group" aria-label="Язык"><button id="howBtn" class="how" type="button">Как это работает</button><span class="sw"><button data-lang="en" lang="en" title="English">EN</button><button data-lang="ru" lang="ru" title="Русский">RU</button></span></div>
+<main id="setup" hidden>
+  <h1>Выберите чаты</h1>
+  <p>Отметьте от двух до четырёх чатов. Один из них назначьте ведущим: в нём вы пишете вопрос и получаете итог.</p>
+  <div id="list"></div>
+  <form id="add">
+    <label for="addr">Добавить свой чат</label>
+    <div class="row"><input id="addr" placeholder="например, chat.mistral.ai" autocomplete="off"><button>Добавить</button></div>
+  </form>
+  <p class="error" id="setupError" role="alert"></p>
+  <button id="start" class="main">Начать</button>
+  <button id="startSaved" class="main" hidden>Сохранить и перейти в ведущий чат</button>
+  <button id="back" hidden>Назад без изменений</button>
+  <p class="small">Браузер спросит разрешение на работу с выбранными сайтами. Паролей расширение не видит: входите в чаты сами.</p>
+  <p class="small">Правила некоторых чатов запрещают автоматическую отправку сообщений. Сайт может ограничить аккаунт. Не используйте аккаунт, который боитесь потерять.</p>
+</main>
+<main id="work" hidden>
+  <div id="status" class="card list"></div>
+  <button id="openAll" hidden>Открыть все чаты</button>
+  <p class="error" id="workError" role="alert"></p>
+  <div class="two">
+    <button id="toLeader" class="main" title="Напишите вопрос в поле ведущего чата и нажмите «Спросить всех». Обычная кнопка отправит вопрос только ведущему.">В ведущий чат</button>
+    <button id="newTopic" title="«Новая тема» открывает чистые чаты у всех. Старые разговоры остаются на сайтах.">Новая тема</button>
+  </div>
+  <section id="run" hidden>
+    <div class="row"><p id="runMsg" class="grow" role="status"></p><button id="cancel">Остановить</button></div>
+    <div id="answers"></div>
+  </section>
+  <section id="options">
+    <div class="two">
+      <label>Следующий вопрос<select id="talk"><option value="continue">Продолжать</option><option value="new">Новый чат</option></select></label>
+      <label>Длина ответа<select id="mode"><option value="short">Короткий</option><option value="full">Расширенный</option><option value="expert">Эксперт</option></select></label>
+    </div>
+    <p class="small" id="plan" role="status"></p>
+    <p class="small" id="expertNote" hidden>«Эксперт» меняет задание, а не модель. Режим размышления включите в самих чатах.</p>
+    <label class="switch"><span title="Ведущий оценивает ответы без имён, ставит баллы и решает споры. Без судьи ведущий пишет сводку.">Судья</span><input type="checkbox" role="switch" id="judge"></label>
+    <label class="switch"><span title="Все чаты отвечают в выбранной роли. Ведущий проверяет ответы по её критериям.">Роль</span><input type="checkbox" role="switch" id="roleOn"></label>
+    <div id="roleBox" hidden>
+      <select id="role" aria-label="Роль"></select>
+      <textarea id="customRole" rows="3" hidden aria-label="Опишите свою роль" placeholder="Опишите роль, например: «Отвечай как врач-диетолог»"></textarea>
+    </div>
+    <label class="switch"><span title="Короткие предложения, простые слова, один термин для одного понятия. Правила получают все чаты.">Простой язык</span><input type="checkbox" role="switch" id="ste"></label>
+    <label class="switch" id="ctxBox" hidden><span title="В ведущем чате есть сообщения, которых ведомые не видели. С галочкой последние из них (до трёх ответов) уйдут на сайты ведомых чатов.">Передать контекст</span><input type="checkbox" role="switch" id="ctx"></label>
+  </section>
+  <div class="two">
+    <button id="edit">Изменить чаты</button>
+    <button id="closeAll" title="Закрывает вкладки всех чатов из списка. Закреплённые вкладки остаются. Разговоры остаются на сайтах.">Закрыть все окна</button>
+  </div>
+  <p class="small" id="closed" role="status"></p>
+  <details id="settings"><summary>Настройки</summary>
+    <label for="instruction" id="instructionName">Инструкция для ведущего</label>
+    <textarea id="instruction" rows="6"></textarea>
+    <button id="resetInstruction">Вернуть исходный текст</button>
+    <label class="switch"><span>Передавать ведомым прошлый итог</span><input type="checkbox" role="switch" id="passPrev"></label>
+    <label for="openMode">Как открывать ведомые чаты</label>
+    <select id="openMode"><option value="tabs">Во вкладках</option><option value="windows">В параллельных окнах</option></select>
+    <label for="timeoutSec">Сколько секунд ждать расширенного ответа</label>
+    <input id="timeoutSec" type="number" min="30" max="900" step="10">
+    <button id="diag" title="Если чат не работает, пришлите этот текст разработчику. Переписки в нём нет.">Скопировать диагностику</button>
+    <textarea id="diagText" rows="4" readonly hidden aria-label="Диагностика"></textarea>
+    <p class="small" id="saved" role="status"></p>
+    <p class="small" id="version"></p>
+  </details>
+  <aside id="support" class="support" hidden>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 3v3M10.5 3v3M14 3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="body">
+      <p>Расширение бесплатное. Если оно экономит вам время, можно угостить разработчика кофе.</p>
+      <div class="actions"><a id="supportGo" class="btn" href="https://episode-lab.github.io/support.html" target="_blank" rel="noopener noreferrer">Поддержать</a><button id="supportHide" type="button" class="link">Не показывать больше</button></div>
+    </div>
+  </aside>
+</main>
+<dialog id="how" aria-labelledby="howTitle">
+  <h2 id="howTitle">Как это работает</h2>
+  <p>Episode Hub задаёт один вопрос сразу нескольким ИИ-чатам и собирает ответы в один итог.</p>
+  <h3>Что умеет</h3>
+  <ul>
+    <li>Работает с ChatGPT, Claude, Gemini, Qwen, DeepSeek и Muse. Можно добавить свой чат.</li>
+    <li>Ведущий чат сравнивает ответы и пишет итог. Режим «Судья» оценивает ответы без имён.</li>
+    <li>Три длины ответа, готовые роли и простой язык.</li>
+    <li>Продолжает разговор или начинает новый. «Новая тема» открывает чистые чаты.</li>
+  </ul>
+  <h3>Как начать</h3>
+  <ol>
+    <li>Отметьте от двух до четырёх чатов и выберите ведущий.</li>
+    <li>Напишите вопрос в ведущем чате и нажмите «Спросить всех».</li>
+    <li>Прочитайте итог в ведущем чате.</li>
+  </ol>
+  <p class="small">Паролей расширение не видит. У него нет своего сервера, и оно ничего не отправляет разработчику.</p>
+  <p class="links"><a class="btn" href="https://episode-lab.github.io/hub.html" target="_blank" rel="noopener noreferrer">Подробная инструкция</a></p>
+  <p class="small links2"><a href="https://github.com/Episode-lab" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a> · <span>Лицензия MIT</span></p>
+  <form method="dialog"><button class="main">Закрыть</button></form>
+</dialog>
+<script src="i18n.js"></script><script src="sites.js"></script><script src="panel.js"></script>
+</body></html>
