@@ -16,12 +16,32 @@ The extension is not in the Chrome Web Store. Install it by hand. It takes about
 
 **You need:** Chrome 116 or newer on a computer (Windows, macOS or Linux). Other Chromium browsers (Edge, Brave) usually work too.
 
-1. Open the [Releases page](../../releases/latest) and download `episode-hub-1.0.0.zip`.
-2. Unpack the ZIP into a folder that you will not delete (for example `Documents/episode-hub`). Chrome reads the extension from this folder every time it starts.
-3. Open `chrome://extensions` in the address bar.
-4. Turn on **Developer mode** (switch at the top right).
-5. Press **Load unpacked** and choose the unpacked folder. The folder must contain the file `manifest.json`.
-6. Episode Hub appears in the list. Press the puzzle icon next to the address bar and pin Episode Hub.
+### Step 1. Download and unpack
+Open the [Releases page](../../releases/latest) and download `episode-hub-1.0.0.zip`. Unpack it into a folder that you will not delete (for example `Documents/episode-hub`). Chrome reads the extension from this folder every time it starts.
+
+### Step 2. Open the extensions page
+Type `chrome://extensions` in the address bar and press Enter.
+
+![The Extensions page](docs/img/install-1-extensions.png)
+
+### Step 3. Turn on Developer mode
+Use the switch at the top right. The button **Load unpacked** appears.
+
+![Developer mode is on](docs/img/install-2-developer-mode.png)
+
+### Step 4. Load the folder
+Press **Load unpacked** and choose the unpacked folder: the one that contains `manifest.json`. Do not choose the ZIP file and do not choose a folder inside it.
+
+![Choose the folder with manifest.json](docs/img/install-3-choose-folder.png)
+
+Episode Hub appears in the list.
+
+![Episode Hub is installed](docs/img/install-4-loaded.png)
+
+### Step 5. Open it
+Click the Episode Hub icon next to the address bar. If you do not see it, press the puzzle icon and pin Episode Hub. The side panel opens.
+
+![The Episode Hub panel](docs/img/install-5-panel.png)
 
 **Update:** download the new ZIP, unpack it over the old folder, open `chrome://extensions` and press the reload arrow on the Episode Hub card.
 
