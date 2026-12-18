@@ -1,0 +1,83 @@
+# Episode Hub: one question, several chats
+
+English · [Русский](README.ru.md) · [Privacy](PRIVACY.md) · [Disclaimer](DISCLAIMER.md)
+
+Episode Hub is a Chrome extension. You write a question in one chat (the leader) and press **Ask all**. The extension sends the same question to the other chats (the followers), collects their answers and passes them to the leader. The leader writes the final summary.
+
+It works in the browser, with the chat sites you are already signed in to. It needs no API keys and has no server.
+
+> **Experiment.** This project is for information and personal non-commercial use, at your own risk and responsibility. Some chat services (ChatGPT, Claude, Gemini, Qwen) forbid automated sending of messages. Your account may be limited. See [DISCLAIMER.md](DISCLAIMER.md).
+
+## Supported chats
+ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse. Chrome 116 or newer, on a computer (not on Android).
+
+## Install
+The extension is not in the Chrome Web Store. Install it by hand. It takes about two minutes and needs no account.
+
+**You need:** Chrome 116 or newer on a computer (Windows, macOS or Linux). Other Chromium browsers (Edge, Brave) usually work too.
+
+1. Open the [Releases page](../../releases/latest) and download `episode-hub-1.0.0.zip`.
+2. Unpack the ZIP into a folder that you will not delete (for example `Documents/episode-hub`). Chrome reads the extension from this folder every time it starts.
+3. Open `chrome://extensions` in the address bar.
+4. Turn on **Developer mode** (switch at the top right).
+5. Press **Load unpacked** and choose the unpacked folder. The folder must contain the file `manifest.json`.
+6. Episode Hub appears in the list. Press the puzzle icon next to the address bar and pin Episode Hub.
+
+**Update:** download the new ZIP, unpack it over the old folder, open `chrome://extensions` and press the reload arrow on the Episode Hub card.
+
+**Remove:** press **Remove** on the Episode Hub card in `chrome://extensions`. This also erases all its data.
+
+**Problems.** If Chrome says "Manifest file is missing", you chose the wrong folder: pick the one that contains `manifest.json`. If the extension is switched off after a restart, check that the folder was not moved or deleted.
+
+Alternative: download the repository (Code → Download ZIP) and load its `extension` folder in step 5.
+
+## First start
+1. Click the Episode Hub icon. A side panel opens.
+2. Tick the chats you want and choose the leader.
+3. Press **Start** and allow access to the sites.
+4. If a chat says "Sign-in needed", press **Open** and sign in.
+
+## How to use
+1. Write your question in the leader's input box.
+2. Press **Ask all** above the input box.
+3. Do something else: the extension does not switch tabs.
+4. Read the summary in the leader chat. The followers' answers are shown in the panel.
+
+Press the same button to refine the question: the followers continue the same conversations.
+
+## Features
+- **Continue or New chat.** Followers follow the leader's conversation, or every question goes to clean chats.
+- **New topic** opens clean chats everywhere. **Pass context** sends the leader's last answers to the followers.
+- **Fixed summary format:** Conclusion, Who answered what (table with ✅ ⚠️ ❌), Disagreements, Summary. Modes: Short, Extended, Expert.
+- **Judge.** The leader does not merge answers but rules on them. Answers arrive under letters, without model names.
+- **Role.** 13 ready roles or your own. All chats answer in that role.
+- **Plain language.** Asks all chats to write short, simple sentences.
+- **Open all chats / Close all windows** buttons. Pinned tabs stay open.
+- **English and Russian** interface (EN / RU switch in the panel).
+- Texts of the instructions can be edited in the settings.
+
+## Permissions
+| Permission | Why |
+|---|---|
+| `storage` | Settings, a question counter and tab links stay in your browser. |
+| `tabs`, `tabGroups` | Open the chat tabs and put the followers in one group. |
+| `scripting` | Add the **Ask all** button to a chat page and read the answer. |
+| `sidePanel` | Show the panel on the right. |
+| `alarms` | Keep the background worker awake while a round is running. |
+| Site access (asked at start) | Only the sites of the chats you ticked. |
+
+## Privacy and safety
+- The extension has no server and sends nothing to its author. It makes no network requests of its own. See [PRIVACY.md](PRIVACY.md).
+- The leader chat receives the other chats' answers, and every follower receives your question and the previous summary. Do not write anything you do not want to show to all the selected sites.
+- Only text is passed on. Files and pictures are not sent.
+- A "I am not a robot" check must be passed by you. The extension does not bypass it.
+
+## If something does not work
+- **"Input box not found" or "Answer not found".** Ask that chat any question by hand, then press **Show with the mouse** in the panel and follow the hints.
+- **A follower is very slow.** Choose "In parallel windows" in the settings: Chrome slows down background tabs.
+
+## Tests
+`tests/e2e.mjs` runs 184 automated checks against a mock chat page (`tests/mock.html`). The tests do not use the real chat sites.
+
+## Licence
+MIT. © 2026 Episode Lab. Site: https://episode-lab.github.io
