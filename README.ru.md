@@ -1,12 +1,18 @@
-# Episode Hub: один вопрос сразу нескольким чатам
+# Multi-LLM Chat Hub: один вопрос в ChatGPT, Claude, Gemini, Qwen и DeepSeek сразу
 
 [English](README.md) · Русский · [Приватность](PRIVACY.md) · [Отказ от ответственности](DISCLAIMER.md)
 
 ![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.0-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
+**Multi-LLM Chat Hub — бесплатное расширение Chrome с открытым кодом для сравнения ответов нескольких ИИ-чатов (LLM).** В Chrome расширение показано под первым названием — **Episode Hub**.
+
 Вы пишете вопрос в ведущем чате и нажимаете «Спросить всех». Расширение задаёт тот же вопрос ведомым чатам, собирает ответы и передаёт их ведущему. Ведущий пишет итог.
 
 **Отказ от ответственности.** Проект — эксперимент. Он предназначен для информации и личного некоммерческого использования, на ваш риск и под вашу ответственность. Правила некоторых чатов (ChatGPT, Claude, Gemini, Qwen) запрещают автоматическую отправку сообщений, и ваш аккаунт могут ограничить. Расширение не гарантирует результат, а ответы чатов могут быть неверными. См. [DISCLAIMER.md](DISCLAIMER.md).
+
+*Ключевые слова: Multi-LLM чат, спросить несколько ИИ-чатов сразу, сравнение ответов ChatGPT Claude Gemini Qwen DeepSeek, сравнение LLM, расширение Chrome, боковая панель, Manifest V3, без API-ключей, приватность.*
+
+**Зачем это нужно.** Один вопрос уходит сразу в несколько чатов: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse или сайт чата, который вы добавите. Вы видите каждый ответ в одной панели. Ведущий чат пишет одно общее резюме, поэтому модели можно сравнивать без копирования текста между вкладками.
 
 ## Поддерживаемые чаты
 
