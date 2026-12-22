@@ -50,15 +50,16 @@
     <button id="closeAll" title="Закрывает вкладки всех чатов из списка. Закреплённые вкладки остаются. Разговоры остаются на сайтах.">Закрыть все окна</button>
   </div>
   <p class="small" id="closed" role="status"></p>
-  <details id="settings"><summary>Настройки</summary>
+  <details id="settings"><summary title="Тонкая настройка: инструкция ведущему, время ожидания, способ открытия чатов.">Настройки</summary>
     <label for="instruction" id="instructionName">Инструкция для ведущего</label>
-    <textarea id="instruction" rows="6"></textarea>
-    <button id="resetInstruction">Вернуть исходный текст</button>
-    <label class="switch"><span>Передавать ведомым прошлый итог</span><input type="checkbox" role="switch" id="passPrev"></label>
+    <p class="small">Готовый текст уже вписан. Его можно заменить своим.</p>
+    <textarea id="instruction" rows="6" title="Этот текст расширение добавляет в конец сообщения ведущему. Готовый шаблон уже вписан, его можно заменить."></textarea>
+    <button id="resetInstruction" title="Возвращает готовый шаблон. Ваш текст пропадёт.">Вернуть исходный текст</button>
+    <label class="switch" title="Ведомые чаты получают итог прошлого вопроса и могут с ним поспорить."><span>Передавать ведомым прошлый итог</span><input type="checkbox" role="switch" id="passPrev"></label>
     <label for="openMode">Как открывать ведомые чаты</label>
-    <select id="openMode"><option value="tabs">Во вкладках</option><option value="windows">В параллельных окнах</option></select>
+    <select id="openMode" title="«Во вкладках»: чаты открываются вкладками. «В параллельных окнах»: каждый чат в своём окне рядом."><option value="tabs">Во вкладках</option><option value="windows">В параллельных окнах</option></select>
     <label for="timeoutSec">Сколько секунд ждать расширенного ответа</label>
-    <input id="timeoutSec" type="number" min="30" max="900" step="10">
+    <input id="timeoutSec" type="number" min="30" max="900" step="10" title="Сколько ждать ответа в режимах «Расширенный» и «Эксперт». От 30 до 900 секунд.">
     <button id="diag" title="Если чат не работает, пришлите этот текст разработчику. Переписки в нём нет.">Скопировать диагностику</button>
     <textarea id="diagText" rows="4" readonly hidden aria-label="Диагностика"></textarea>
     <p class="small" id="saved" role="status"></p>
@@ -68,7 +69,7 @@
     <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 3v3M10.5 3v3M14 3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="body">
       <p>Расширение бесплатное. Если оно экономит вам время, можно угостить разработчика кофе.</p>
-      <div class="actions"><a id="supportGo" class="btn" href="https://episode-lab.github.io/support.html" target="_blank" rel="noopener noreferrer">Поддержать</a><button id="supportHide" type="button" class="link">Не показывать больше</button></div>
+      <div class="actions"><a id="supportGo" class="btn" title="Откроет страницу поддержки в новой вкладке." href="https://episode-lab.github.io/support.html" target="_blank" rel="noopener noreferrer">Поддержать</a><button id="supportHide" type="button" class="link" title="Карточка больше не появится.">Не показывать больше</button></div>
     </div>
   </aside>
 </main>
