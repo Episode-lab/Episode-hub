@@ -91,7 +91,9 @@ Press the same button to refine the question: the followers continue the same co
 - **Plain language.** Asks all chats to write short, simple sentences.
 - **Open all chats / Close all windows** buttons. Pinned tabs stay open.
 - **English and Russian** interface (EN / RU switch in the panel).
-- Texts of the instructions can be edited in the settings.
+- Ready-made prompts (the lead instruction, the judge text, 13 roles) are already filled in. You can replace the instruction in the settings, or describe your own role.
+- **Tooltips** next to the controls and settings explain what each one does.
+- **Sign-in links.** Under each chat on the setup screen there is a link that opens the chat site in a new tab, so you can sign in if you have no account yet.
 
 ## Permissions
 | Permission | Why |
