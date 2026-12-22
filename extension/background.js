@@ -220,7 +220,7 @@ function followerMessage(run, f, cfg) {
   else if (run.context) t = T('Новый вопрос:\n{0}', run.question);
   if (run.context) t = T('Часть разговора, которую ты не видел:\n{0}', run.context) + '\n\n' + t;
   const role = roleText(run.role, 'task');
-  return `${t}\n\n(${role ? role + '\n' : ''}${formOf('followers', run.mode, run.ste)})`;
+  return `${t}\n\n(${role ? role + '\n' : ''}${formOf('followers', run.mode, run.ste, run.human)})`;
 }
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 function leaderMessage(run, cfg) {
@@ -240,7 +240,7 @@ function leaderMessage(run, cfg) {
   const task = run.judge ? [cfg.judgeText.trim()] : [T('Твоё имя: {0}.', run.leader.name), cfg.instruction.trim()];
   const role = roleText(run.role, 'judge');
   if (role) task.push('\n' + T('Что проверить в первую очередь: {0}', role));
-  task.push('\n' + formOf(run.judge ? 'judge' : 'leader', run.mode, run.ste));
+  task.push('\n' + formOf(run.judge ? 'judge' : 'leader', run.mode, run.ste, run.human));
   parts.push(`${T('=== ЗАДАНИЕ ===')}\n${task.join('\n')}`);
   return parts.join('\n\n');
 }
@@ -302,7 +302,7 @@ async function startRun(tabId, text, mode) {
 
   if (state.run?.active) return { ok: false, error: 'Прошлый вопрос ещё в работе' };
   const before = state.run;
-  const run = { active: true, phase: 'followers', question: text, leaderTab: tabId, order: [], followers: {}, leaderId: leader.id, fresh: cfg.talk === 'new', leader: { name: leader.name, state: 'queued' }, mode: MODES[mode] ? mode : cfg.mode, ste: cfg.ste, judge: cfg.judge, role: activeRole(cfg), startedAt: Date.now() };
+  const run = { active: true, phase: 'followers', question: text, leaderTab: tabId, order: [], followers: {}, leaderId: leader.id, fresh: cfg.talk === 'new', leader: { name: leader.name, state: 'queued' }, mode: MODES[mode] ? mode : cfg.mode, ste: cfg.ste, human: cfg.human, judge: cfg.judge, role: activeRole(cfg), startedAt: Date.now() };
   state.run = run;                                  // сразу занимаем место: двойной клик не запустит второй раз
   try {
     if (before?.endedAt && before.phase !== 'done' && Date.now() - before.endedAt < LATE_MS) await grabUrls(before);

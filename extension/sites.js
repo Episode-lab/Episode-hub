@@ -246,7 +246,8 @@ const PROMPTS = {
       full: 'Объём: расширенный. «Решение» — до 5 предложений. Ячейка таблицы — до 25 слов. Покажи проверку главного утверждения.',
       expert: 'Объём: экспертный. Пиши как специалист в этой области. Покажи проверку каждого утверждения, от которого зависит решение. Назови допущения и то, что изменило бы решение.'
     },
-    ste: 'Пиши по правилам ASD-STE100 (Simplified Technical English), перенесённым на язык ответа. Одно предложение — одна мысль. Инструкция — до 20 слов и одно действие в предложении, описание — до 25 слов. Абзац — до 6 предложений. Действительный залог, в инструкциях повелительное наклонение. Одно слово — одно значение: не заменяй термин синонимом. Простые слова, без жаргона и метафор. Предупреждение ставь перед действием. Код, цитаты и названия не меняй.'
+    ste: 'Пиши по правилам ASD-STE100 (Simplified Technical English), перенесённым на язык ответа. Одно предложение — одна мысль. Инструкция — до 20 слов и одно действие в предложении, описание — до 25 слов. Абзац — до 6 предложений. Действительный залог, в инструкциях повелительное наклонение. Одно слово — одно значение: не заменяй термин синонимом. Простые слова, без жаргона и метафор. Предупреждение ставь перед действием. Код, цитаты и названия не меняй.',
+    human: 'Пиши живым разговорным языком, как умный знакомый объясняет другу. Короткие и длинные предложения чередуй. Не начинай со штампов вроде «Конечно!» и «Отличный вопрос!», не заканчивай пересказом и предложением помочь ещё. Не перегружай ответ списками и заголовками: где можно, пиши связным текстом. Не пиши то, чего не знаешь: лучше скажи «не уверен». Код, цитаты и названия не меняй.'
   },
   en: {
     followers: {
@@ -264,10 +265,11 @@ const PROMPTS = {
       full: 'Length: detailed. “Decision”: up to 5 sentences. A table cell: up to 25 words. Show how you checked the main claim.',
       expert: 'Length: expert. Write as a specialist in this field. Show how you checked each claim that decides the outcome. Name the assumptions and what would change the decision.'
     },
-    ste: 'Write according to ASD-STE100 (Simplified Technical English). If you answer in another language, apply the same rules to it. One idea per sentence. Instructions: up to 20 words and one action per sentence. Descriptions: up to 25 words per sentence. Paragraphs: up to 6 sentences. Use the active voice, and the imperative in instructions. One word has one meaning: do not replace a term with a synonym. Use simple words, no jargon and no metaphors. Put a warning before the action it applies to. Do not change code, quotations or names.'
+    ste: 'Write according to ASD-STE100 (Simplified Technical English). If you answer in another language, apply the same rules to it. One idea per sentence. Instructions: up to 20 words and one action per sentence. Descriptions: up to 25 words per sentence. Paragraphs: up to 6 sentences. Use the active voice, and the imperative in instructions. One word has one meaning: do not replace a term with a synonym. Use simple words, no jargon and no metaphors. Put a warning before the action it applies to. Do not change code, quotations or names.',
+    human: 'Write in natural, conversational language, the way a knowledgeable friend explains something. Mix short and longer sentences. Do not open with stock phrases such as “Sure!” or “Great question!”, and do not close with a recap or an offer to help more. Avoid heavy lists and headings: where you can, write plain connected text. Do not state what you do not know: say “I am not sure” instead. Do not change code, quotations or names.'
   }
 };
-const formOf = (who, mode, ste) => [PROMPTS[LANG][who][mode], ste ? PROMPTS[LANG].ste : ''].filter(Boolean).join('\n');
+const formOf = (who, mode, ste, human) => [PROMPTS[LANG][who][mode], ste ? PROMPTS[LANG].ste : '', human ? PROMPTS[LANG].human : ''].filter(Boolean).join('\n');
 
 const DEFAULT_CONFIG = {
   setupDone: false,
@@ -284,6 +286,7 @@ const DEFAULT_CONFIG = {
   talk: 'continue',     // 'continue' — ведомые продолжают разговор вместе с ведущим | 'new' — каждый вопрос в новых чатах
   mode: 'short',        // 'short' | 'full' | 'expert'
   ste: false,           // ASD-STE100
+  human: false,         // человеческий стиль (не вместе с ste)
   openMode: 'tabs',     // 'tabs' | 'windows'
   timeoutSec: 180
 };
