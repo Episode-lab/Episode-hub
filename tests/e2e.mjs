@@ -108,6 +108,13 @@ try {
     await askAll('А если ещё одно потерялось?'); r = await done();
     const f = await sent(P[2]), l = await sent(P[0]);
     ok(r.phase === 'done' && /до 900 слов/.test(f) && /STE100/.test(f) && /степень уверенности/.test(l) && /STE100/.test(l), 'эксперт + STE100: тексты всем чатам', f + l);
+    await ev(panel, `document.getElementById('human').click()`); await sleep(900);
+    ok(await ev(panel, `loadConfig().then(c=>c.human+'/'+c.ste)`) === 'true/false', 'человеческий стиль выключил STE');
+    await askAll('Вопрос про стиль'); r = await done();
+    const hf = await sent(P[2]);
+    ok(r.phase === 'done' && /живым разговорным языком|natural, conversational/.test(hf) && !/STE100/.test(hf), 'человеческий стиль: текст ушёл чатам, STE нет', hf);
+    await ev(panel, `document.getElementById('human').click()`); await sleep(600);
+    ok(await ev(panel, `loadConfig().then(c=>String(c.human))`) === 'false', 'человеческий стиль выключается');
     await ev(panel, `(()=>{const m=document.getElementById('mode');m.value='full';m.dispatchEvent(new Event('change'))})()`); await sleep(1500);
     ok(await pressed() === 'full', 'режим из панели виден на странице');
   }
