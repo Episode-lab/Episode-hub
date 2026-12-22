@@ -58,6 +58,12 @@ globalThis.EN = {
   'Прошлый разговор не открылся, начат новый': 'The previous conversation did not open, so a new one was started',
   // панель: компактный вид, судья, роли
   'Длина ответа': 'Answer length',
+  "Адрес сайта чата, например chat.mistral.ai. Адрес должен начинаться с https://.": "The chat site address, for example chat.mistral.ai. The address must start with https://.",
+  "Добавляет чат в список. Браузер спросит разрешение на этот сайт.": "Adds the chat to the list. The browser will ask for permission for this site.",
+  "Просит у браузера разрешение на выбранные сайты и открывает чаты.": "Asks the browser for permission for the selected sites and opens the chats.",
+  "Сохраняет выбор и открывает ведущий чат.": "Saves your choice and opens the lead chat.",
+  "Возвращает к работе. Выбор чатов не меняется.": "Goes back to work. The chat choice does not change.",
+  "Готовые промпты уже вписаны: инструкцию ведущему и роли можно заменить в «Настройках».": "Ready-made prompts are already filled in: you can replace the lead instruction and the roles in “Settings”.",
   "Тонкая настройка: инструкция ведущему, время ожидания, способ открытия чатов.": "Fine tuning: the lead instruction, the waiting time and how the chats are opened.",
   "Готовый текст уже вписан. Его можно заменить своим.": "A ready-made text is already filled in. You can replace it with your own.",
   "Этот текст расширение добавляет в конец сообщения ведущему. Готовый шаблон уже вписан, его можно заменить.": "The extension adds this text to the end of the message to the lead chat. A ready-made template is already filled in; you can replace it.",

@@ -8,12 +8,12 @@
   <div id="list"></div>
   <form id="add">
     <label for="addr">Добавить свой чат</label>
-    <div class="row"><input id="addr" placeholder="например, chat.mistral.ai" autocomplete="off"><button>Добавить</button></div>
+    <div class="row"><input id="addr" title="Адрес сайта чата, например chat.mistral.ai. Адрес должен начинаться с https://." placeholder="например, chat.mistral.ai" autocomplete="off"><button title="Добавляет чат в список. Браузер спросит разрешение на этот сайт.">Добавить</button></div>
   </form>
   <p class="error" id="setupError" role="alert"></p>
-  <button id="start" class="main">Начать</button>
-  <button id="startSaved" class="main" hidden>Сохранить и перейти в ведущий чат</button>
-  <button id="back" hidden>Назад без изменений</button>
+  <button id="start" class="main" title="Просит у браузера разрешение на выбранные сайты и открывает чаты.">Начать</button>
+  <button id="startSaved" class="main" hidden title="Сохраняет выбор и открывает ведущий чат.">Сохранить и перейти в ведущий чат</button>
+  <button id="back" hidden title="Возвращает к работе. Выбор чатов не меняется.">Назад без изменений</button>
   <p class="small">Браузер спросит разрешение на работу с выбранными сайтами. Паролей расширение не видит: входите в чаты сами.</p>
   <p class="small">Правила некоторых чатов запрещают автоматическую отправку сообщений. Сайт может ограничить аккаунт. Не используйте аккаунт, который боитесь потерять.</p>
 </main>
@@ -81,6 +81,7 @@
     <li>Работает с ChatGPT, Claude, Gemini, Qwen, DeepSeek и Muse. Можно добавить свой чат.</li>
     <li>Ведущий чат сравнивает ответы и пишет итог. Режим «Судья» оценивает ответы без имён.</li>
     <li>Три длины ответа, готовые роли и простой язык.</li>
+    <li>Готовые промпты уже вписаны: инструкцию ведущему и роли можно заменить в «Настройках».</li>
     <li>Продолжает разговор или начинает новый. «Новая тема» открывает чистые чаты.</li>
   </ul>
   <h3>Как начать</h3>
