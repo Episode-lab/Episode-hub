@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Episode Hub</title><link rel="icon" type="image/png" href="icons/48.png"><link rel="stylesheet" href="panel.css"></head>
 <body>
-<div class="lang" role="group" aria-label="Язык"><button id="howBtn" class="how" type="button">Как это работает</button><span class="sw"><button data-lang="en" lang="en" title="English">EN</button><button data-lang="ru" lang="ru" title="Русский">RU</button></span></div>
+<div class="lang" role="group" aria-label="Язык"><button id="howBtn" class="how" type="button" title="Короткая инструкция: что умеет расширение и как начать.">Как это работает</button><span class="sw"><button data-lang="en" lang="en" title="English">EN</button><button data-lang="ru" lang="ru" title="Русский">RU</button></span></div>
 <main id="setup" hidden>
   <h1>Выберите чаты</h1>
   <p>Отметьте от двух до четырёх чатов. Один из них назначьте ведущим: в нём вы пишете вопрос и получаете итог.</p>
@@ -19,7 +19,7 @@
 </main>
 <main id="work" hidden>
   <div id="status" class="card list"></div>
-  <button id="openAll" hidden>Открыть все чаты</button>
+  <button id="openAll" hidden title="Открывает вкладки всех выбранных чатов.">Открыть все чаты</button>
   <p class="error" id="workError" role="alert"></p>
   <div class="two">
     <button id="toLeader" class="main" title="Напишите вопрос в поле ведущего чата и нажмите «Спросить всех». Обычная кнопка отправит вопрос только ведущему.">В ведущий чат</button>
@@ -31,22 +31,22 @@
   </section>
   <section id="options">
     <div class="two">
-      <label>Следующий вопрос<select id="talk"><option value="continue">Продолжать</option><option value="new">Новый чат</option></select></label>
-      <label>Длина ответа<select id="mode"><option value="short">Короткий</option><option value="full">Расширенный</option><option value="expert">Эксперт</option></select></label>
+      <label title="«Продолжать» пишет в те же разговоры. «Новый чат» открывает чистый разговор для следующего вопроса.">Следующий вопрос<select id="talk"><option value="continue">Продолжать</option><option value="new">Новый чат</option></select></label>
+      <label title="Короткий, Расширенный и Эксперт задают длину и глубину ответа. «Эксперт» меняет задание, а не модель.">Длина ответа<select id="mode"><option value="short">Короткий</option><option value="full">Расширенный</option><option value="expert">Эксперт</option></select></label>
     </div>
     <p class="small" id="plan" role="status"></p>
     <p class="small" id="expertNote" hidden>«Эксперт» меняет задание, а не модель. Режим размышления включите в самих чатах.</p>
     <label class="switch"><span title="Ведущий оценивает ответы без имён, ставит баллы и решает споры. Без судьи ведущий пишет сводку.">Судья</span><input type="checkbox" role="switch" id="judge"></label>
     <label class="switch"><span title="Все чаты отвечают в выбранной роли. Ведущий проверяет ответы по её критериям.">Роль</span><input type="checkbox" role="switch" id="roleOn"></label>
     <div id="roleBox" hidden>
-      <select id="role" aria-label="Роль"></select>
-      <textarea id="customRole" rows="3" hidden aria-label="Опишите свою роль" placeholder="Опишите роль, например: «Отвечай как врач-диетолог»"></textarea>
+      <select id="role" aria-label="Роль" title="Готовая роль для всех чатов. «Своя роль…» позволяет описать роль самому."></select>
+      <textarea id="customRole" rows="3" hidden title="Опишите роль своими словами. Текст получат все чаты." aria-label="Опишите свою роль" placeholder="Опишите роль, например: «Отвечай как врач-диетолог»"></textarea>
     </div>
     <label class="switch"><span title="Короткие предложения, простые слова, один термин для одного понятия. Правила получают все чаты.">Простой язык</span><input type="checkbox" role="switch" id="ste"></label>
     <label class="switch" id="ctxBox" hidden><span title="В ведущем чате есть сообщения, которых ведомые не видели. С галочкой последние из них (до трёх ответов) уйдут на сайты ведомых чатов.">Передать контекст</span><input type="checkbox" role="switch" id="ctx"></label>
   </section>
   <div class="two">
-    <button id="edit">Изменить чаты</button>
+    <button id="edit" title="Вернуться к выбору чатов и ведущего.">Изменить чаты</button>
     <button id="closeAll" title="Закрывает вкладки всех чатов из списка. Закреплённые вкладки остаются. Разговоры остаются на сайтах.">Закрыть все окна</button>
   </div>
   <p class="small" id="closed" role="status"></p>

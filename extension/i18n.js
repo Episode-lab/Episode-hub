@@ -58,6 +58,13 @@ globalThis.EN = {
   'Прошлый разговор не открылся, начат новый': 'The previous conversation did not open, so a new one was started',
   // панель: компактный вид, судья, роли
   'Длина ответа': 'Answer length',
+  "Короткая инструкция: что умеет расширение и как начать.": "Short guide: what the extension does and how to start.",
+  "«Продолжать» пишет в те же разговоры. «Новый чат» открывает чистый разговор для следующего вопроса.": "“Continue” writes in the same conversations. “New chat” opens a clean conversation for the next question.",
+  "Короткий, Расширенный и Эксперт задают длину и глубину ответа. «Эксперт» меняет задание, а не модель.": "Short, Detailed and Expert set the length and depth of the answer. “Expert” changes the task, not the model.",
+  "Открывает вкладки всех выбранных чатов.": "Opens the tabs of all selected chats.",
+  "Вернуться к выбору чатов и ведущего.": "Go back to choosing the chats and the lead.",
+  "Готовая роль для всех чатов. «Своя роль…» позволяет описать роль самому.": "A ready-made role for all chats. “Custom role…” lets you describe the role yourself.",
+  "Опишите роль своими словами. Текст получат все чаты.": "Describe the role in your own words. All chats get the text.",
   'Продолжать': 'Continue', 'Новый чат': 'New chat',
   'Открыть все чаты': 'Open all chats', 'Ответил не до конца': 'Answered in part',
   'Судья': 'Judge', 'Ведущий оценивает ответы без имён, ставит баллы и решает споры. Без судьи ведущий пишет сводку.': 'The lead chat scores the answers without names and settles disputes. Without the judge it writes a summary.',
