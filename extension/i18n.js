@@ -88,6 +88,8 @@ globalThis.EN = {
   'Своя роль…': 'Custom role…', 'Опишите роль, например: «Отвечай как врач-диетолог»': 'Describe the role, for example: “Answer as a dietitian”',
   'Опишите свою роль': 'Describe your role',
   'Простой язык': 'Plain language',
+  'Человеческий стиль': 'Human style',
+  'Ответы звучат как живая речь: без штампов и лишних списков. Просьба уходит всем чатам. Включение выключает «Простой язык»: два стиля вместе не работают.': 'Answers sound like natural speech: no stock phrases, fewer lists. The request goes to all chats. Turning it on turns “Plain language” off, because the two styles do not work together.',
   'Передать контекст': 'Send the context', 'Закрыть все окна': 'Close all windows', 'Нажмите ещё раз, чтобы закрыть': 'Click again to close',
   'Закрывает вкладки всех чатов из списка. Закреплённые вкладки остаются. Разговоры остаются на сайтах.': 'Closes the tabs of all chats in the list. Pinned tabs stay open. The conversations stay on the sites.',
   'Закрыто вкладок: {0}.': 'Tabs closed: {0}.', 'Закреплённые остались: {0}.': 'Pinned tabs left open: {0}.',

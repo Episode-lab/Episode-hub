@@ -172,13 +172,19 @@ $('diag').onclick = async e => {
 const textKey = () => cfg.judge ? ['judgeText', JUDGE] : ['instruction', INSTRUCTIONS];
 $('instruction').onchange = e => { const [key, base] = textKey(); change(key, e.target.value.trim() || base[LANG]); };
 $('resetInstruction').onclick = () => { const [key, base] = textKey(); $('instruction').value = base[LANG]; change(key, base[LANG]); };
-for (const k of ['passPrev', 'ste']) $(k).onchange = e => change(k, e.target.checked);
+$('passPrev').onchange = e => change('passPrev', e.target.checked);
+// Два стиля письма противоречат друг другу: включается один из них
+for (const [k, other] of [['ste', 'human'], ['human', 'ste']]) $(k).onchange = async e => {
+  await change(k, e.target.checked);
+  if (e.target.checked && cfg[other]) await change(other, false);
+  showForm();
+};
 for (const k of ['judge', 'roleOn']) $(k).onchange = async e => { await change(k, e.target.checked); showForm(); };
 $('role').onchange = async e => { await change('role', e.target.value); showForm(); };
 $('customRole').onchange = e => change('customRole', e.target.value.trim());
 $('mode').onchange = async e => { await change('mode', e.target.value); showForm(); call('relang').catch(() => {}); };
 function showForm() {
-  $('mode').value = cfg.mode; $('talk').value = cfg.talk; $('ste').checked = cfg.ste; $('expertNote').hidden = cfg.mode !== 'expert';
+  $('mode').value = cfg.mode; $('talk').value = cfg.talk; $('ste').checked = cfg.ste; $('human').checked = cfg.human; $('expertNote').hidden = cfg.mode !== 'expert';
   $('judge').checked = cfg.judge; $('roleOn').checked = cfg.roleOn; $('role').value = cfg.role;
   $('roleBox').hidden = !cfg.roleOn; $('customRole').hidden = cfg.role !== 'custom';
   $('instructionName').textContent = T(cfg.judge ? 'Инструкция для судьи' : 'Инструкция для ведущего');
@@ -199,7 +205,7 @@ $('closeAll').onclick = async e => {
 // Режим могли сменить кнопками на странице чата
 chrome.storage.onChanged.addListener(ch => {
   const v = ch.config?.newValue;
-  if (v && cfg && !$('work').hidden) { cfg.mode = v.mode; cfg.ste = v.ste; cfg.talk = v.talk; showForm(); }
+  if (v && cfg && !$('work').hidden) { cfg.mode = v.mode; cfg.ste = v.ste; cfg.human = v.human; cfg.talk = v.talk; showForm(); }
 });
 $('openMode').onchange = async e => { await change('openMode', e.target.value); report(await call('activate', { screen: screenBox(), start: true })); };
 $('timeoutSec').onchange = e => { const v = Math.min(900, Math.max(30, +e.target.value || 180)); e.target.value = v; change('timeoutSec', v); };
