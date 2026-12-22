@@ -89,6 +89,7 @@ Press the same button to refine the question: the followers continue the same co
 - **Judge.** The leader does not merge answers but rules on them. Answers arrive under letters, without model names.
 - **Role.** 13 ready roles or your own. All chats answer in that role.
 - **Plain language.** Asks all chats to write short, simple sentences.
+- **Human style.** Asks all chats to answer in natural, conversational language: no stock phrases, fewer lists. Turning it on turns Plain language off. It changes the request only; it does not change who wrote the text.
 - **Open all chats / Close all windows** buttons. Pinned tabs stay open.
 - **English and Russian** interface (EN / RU switch in the panel).
 - Ready-made prompts (the lead instruction, the judge text, 13 roles) are already filled in. You can replace the instruction in the settings, or describe your own role.
