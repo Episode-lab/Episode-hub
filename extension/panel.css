@@ -23,6 +23,8 @@ summary{cursor:pointer;font-weight:600}section{border-top:1px solid var(--line);
 .lang button[aria-pressed=true]{background:var(--brand);color:var(--on);border-color:var(--brand)}
 section button,section .small{margin-top:6px}
 
+a.signin{display:block;margin-top:4px;color:var(--brand)}
+
 /* компактный рабочий экран */
 #work{font-size:14px}
 #work .card{margin:0}

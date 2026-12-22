@@ -58,6 +58,7 @@ globalThis.EN = {
   'Прошлый разговор не открылся, начат новый': 'The previous conversation did not open, so a new one was started',
   // панель: компактный вид, судья, роли
   'Длина ответа': 'Answer length',
+  'Нет аккаунта или не вошли? Откройте сайт и войдите': 'No account or not signed in? Open the site and sign in',
   "Адрес сайта чата, например chat.mistral.ai. Адрес должен начинаться с https://.": "The chat site address, for example chat.mistral.ai. The address must start with https://.",
   "Добавляет чат в список. Браузер спросит разрешение на этот сайт.": "Adds the chat to the list. The browser will ask for permission for this site.",
   "Просит у браузера разрешение на выбранные сайты и открывает чаты.": "Asks the browser for permission for the selected sites and opens the chats.",

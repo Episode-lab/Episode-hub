@@ -51,7 +51,8 @@ function showSetup() {
     const lead = el('input', { type: 'radio', name: 'leader', checked: cfg.leaderId === c.id, onchange: () => { cfg.leaderId = c.id; c.enabled = true; showSetup(); } });
     const row = el('div', { className: 'row' }, el('label', { className: 'grow' }, on, c.name), el('label', {}, lead, T('ведущий')));
     if (c.custom) row.append(el('button', { textContent: T('Убрать'), onclick: () => { cfg.chats = cfg.chats.filter(x => x !== c); if (cfg.leaderId === c.id) cfg.leaderId = ''; showSetup(); } }));
-    return el('div', { className: 'card' }, row);
+    const signin = el('a', { className: 'signin small', href: c.url, target: '_blank', rel: 'noopener noreferrer', textContent: T('Нет аккаунта или не вошли? Откройте сайт и войдите') });
+    return el('div', { className: 'card' }, row, signin);
   }));
 }
 $('addr').oninput = () => { $('setupError').textContent = ''; };
