@@ -1,7 +1,7 @@
-// Сквозной тест на макетах чатов. Все части одновременно: node tests/e2e.mjs; одна часть: node tests/e2e.mjs steps|fresh|return|controls|modes|keep|talk|bar|judge|calm|close
+// Сквозной тест на макетах чатов. Все части одновременно: node tests/e2e.mjs; одна часть: node tests/e2e.mjs steps|fresh|return|controls|modes|keep|talk|bar|judge|calm|close|update
 import { spawn } from 'node:child_process';
 import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-const dir = import.meta.dirname, PARTS = ['steps', 'fresh', 'return', 'controls', 'modes', 'keep', 'talk', 'bar', 'judge', 'calm', 'close'], part = process.argv[2];
+const dir = import.meta.dirname, PARTS = ['steps', 'fresh', 'return', 'controls', 'modes', 'keep', 'talk', 'bar', 'judge', 'calm', 'close', 'update'], part = process.argv[2];
 if (!part) {
   const codes = await Promise.all(PARTS.map(p => new Promise(res => {
     let out = ''; const c = spawn(process.execPath, [import.meta.filename, p]);
@@ -15,8 +15,14 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'episodehub-'));
 const ext = path.join(tmp, 'ext'); fs.cpSync(process.env.EXT || path.join(dir, '../extension'), ext, { recursive: true });
 const mf = JSON.parse(fs.readFileSync(ext + '/manifest.json')); mf.host_permissions = ['http://localhost/*'];   // только для теста
 fs.writeFileSync(ext + '/manifest.json', JSON.stringify(mf));
+// Вместо GitHub — свой сервер: настоящий API в тестах не спрашиваем
+const UP = P[2] + 1, GH = 'https://api.github.com/repos/Episode-lab/Multi-LLM-Chat-Hub/releases/latest', upd = fs.readFileSync(ext + '/update.js', 'utf8');
+if (!upd.includes(GH)) throw new Error('update.js: адрес GitHub не найден');
+fs.writeFileSync(ext + '/update.js', upd.replace(GH, `http://localhost:${UP}/releases/latest`));
+const gh = { hits: 0, status: 200, body: { tag_name: 'v' + mf.version, html_url: 'https://github.com/Episode-lab/Multi-LLM-Chat-Hub/releases/tag/v' + mf.version } };
 const html = fs.readFileSync(dir + '/mock.html');
 const servers = P.map(p => http.createServer((q, r) => { r.setHeader('content-type', 'text/html'); r.end(html); }).listen(p));
+servers.push(http.createServer((q, r) => { gh.hits++; r.statusCode = gh.status; r.setHeader('content-type', 'application/json'); r.end(JSON.stringify(gh.body)); }).listen(UP));
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-pipe', '--enable-unsafe-extension-debugging',
   '--user-data-dir=' + tmp + '/profile', '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
 let n = 0, buf = ''; const wait = new Map();
@@ -44,6 +50,7 @@ try {
   const byPort = async p => (await targets()).filter(t => t.type === 'page' && t.url.startsWith('http://localhost:' + p));
   ok((await Promise.all(P.map(byPort))).every(l => l.length === 1), 'открыта одна вкладка на чат');
   const st = () => ev(panel, `chrome.runtime.sendMessage({type:'status'})`);
+  for (let i = 0; i < 30 && !(await st()).chats.every(c => c.status === 'ready'); i++) await sleep(500);   // 12 браузеров сразу: страницам нужно время
   ok((await st()).chats.every(c => c.status === 'ready'), 'все чаты готовы', JSON.stringify((await st()).chats));
   ok(await ev(panel, `chrome.tabGroups.query({title:'Ведомые'}).then(g=>g.length===1)`), 'группа «Ведомые»');
   const lead = (await byPort(P[0]))[0].targetId;
@@ -52,7 +59,7 @@ try {
   const done = async () => { for (let i = 0; i < 80; i++) { await sleep(1000); const r = (await st()).run; if (r && !r.active) return r; } return (await st()).run; };
   const lastAns = () => ev(lead, `[...document.querySelectorAll('.markdown')].pop()?.innerText`);
   let r;
-  if (!['controls', 'modes', 'keep', 'talk', 'bar', 'judge', 'calm', 'close'].includes(part)) {
+  if (!['controls', 'modes', 'keep', 'talk', 'bar', 'judge', 'calm', 'close', 'update'].includes(part)) {
     await askAll('Было 5 яблок. Я отдал одно. Сколько осталось?'); await sleep(1500);
     if (process.env.SHOTS && part === 'steps') await shot(lead, process.env.SHOTS + '/leader.png');
     r = await done(); ok(r.phase === 'done', 'шаг 1 завершён', JSON.stringify(r).slice(0, 1500));
@@ -306,6 +313,49 @@ try {
     await askAll('Было 5 яблок. Я отдал одно.'); await sleep(2500);
     for (const w of [360, 180]) { await size(w); await sleep(700); const l = await look(); ok(l.inside && l.n === 2, `работа, ${w}: сообщение и «Отмена» внутри поля`, JSON.stringify(l)); if (process.env.SHOTS) await shot(lead, `${process.env.SHOTS}/bar_run_${w}.png`); }
     r = await done(); ok(r.phase === 'done', 'вопрос с узким окном дошёл до итога', r.error);
+  }
+  if (part === 'update') {
+    const real = JSON.parse(fs.readFileSync(dir + '/../extension/manifest.json'));
+    ok(JSON.stringify(real.host_permissions) === '["https://api.github.com/*"]' && real.version === mf.version, 'разрешение только на api.github.com', JSON.stringify(real.host_permissions));
+    const cmp = await ev(panel, `[['v1.0.1','1.0.0'],['1.0.0','1.0.0'],['v0.9.9','1.0.0'],['1.10.0','1.9.0'],['v2.0','1.9.9'],['1.0.0.1','1.0.0'],['latest','1.0.0'],['v1','1.0.0'],['1.2.3-beta','1.0.0'],['<b>9.0</b>','1.0.0'],[null,'1.0.0'],['9.9.9.9.9','1.0.0']].map(([a,b])=>newerVersion(a,b)).join()`);
+    ok(cmp === '1.0.1,,,1.10.0,2.0,1.0.0.1,,,,,,', 'сравнение версий', cmp);
+    const link = await ev(panel, `[releaseLink('https://github.com/Episode-lab/Multi-LLM-Chat-Hub/releases/tag/v2.0.0'),releaseLink('https://evil.example/x'),releaseLink('https://github.com/Episode-lab/Multi-LLM-Chat-Hub.evil/'),releaseLink(5)].join()`);
+    ok(link === 'https://github.com/Episode-lab/Multi-LLM-Chat-Hub/releases/tag/v2.0.0,' + Array(3).fill('https://github.com/Episode-lab/Multi-LLM-Chat-Hub/releases/latest').join(), 'ссылка только на свой репозиторий', link);
+    await ev(panel, `chrome.alarms.clear('update')`);   // расписание не должно мешать счёту запросов
+    const fresh = () => ev(panel, `chrome.storage.local.remove('update').then(()=>checkForUpdate())`).then(() => sleep(300));
+    const note = () => ev(panel, `(()=>{const b=document.getElementById('update');return b.hidden?'':b.textContent+'|'+(b.querySelector('a')?.href||'')+'|'+(b.querySelector('a')?.target||'')})()`);
+    await fresh();
+    ok(await note() === '' && gh.hits >= 1, 'та же версия: строки нет', await note());
+    gh.body = { tag_name: 'v9.9.9', html_url: 'https://github.com/Episode-lab/Multi-LLM-Chat-Hub/releases/tag/v9.9.9' }; gh.hits = 0;
+    await fresh(); let n = await note();
+    ok(n.startsWith(await ev(panel, `T('Доступно обновление: {0}','9.9.9')`)) && n.endsWith('|https://github.com/Episode-lab/Multi-LLM-Chat-Hub/releases/tag/v9.9.9|_blank') && /chrome:\/\/extensions/.test(n) && gh.hits === 1, 'новая версия: строка и ссылка', n);
+    await ev(panel, `checkForUpdate()`); await ev(panel, `checkForUpdate()`);
+    ok(gh.hits === 1, 'не чаще раза в сутки', gh.hits);
+    await ev(panel, `chrome.storage.local.get('update').then(({update:u})=>chrome.storage.local.set({update:{...u,checkedAt:Date.now()-25*3600e3}})).then(()=>checkForUpdate())`);
+    ok(gh.hits === 2, 'через сутки спрашивает снова', gh.hits);
+    await ev(panel, `setLang('en')`); await sleep(800);
+    ok((await note()).startsWith('Update available: 9.9.9') && !/[а-яё]/i.test(await note()), 'EN: строка об обновлении', await note());
+    await ev(panel, `setLang('ru')`); await sleep(800);
+    gh.body = { tag_name: '<img src=x onerror=alert(1)>', html_url: 'https://github.com/Episode-lab/Multi-LLM-Chat-Hub/' };
+    await fresh();
+    ok(await note() === '' && await ev(panel, `!document.querySelector('#update img')`), 'плохой тег не показан', await note());
+    gh.body = { tag_name: 'v9.9.9', html_url: 'javascript:alert(1)' };
+    await fresh();
+    ok((await note()).endsWith('|https://github.com/Episode-lab/Multi-LLM-Chat-Hub/releases/latest|_blank'), 'чужая ссылка заменена на страницу релизов', await note());
+    gh.status = 403; gh.body = { message: 'API rate limit exceeded' };
+    await fresh();
+    ok(await note() === '' && await ev(panel, `chrome.storage.local.get('update').then(({update:u})=>!!u.checkedAt&&!u.latest)`), 'лимит GitHub: молча, без строки', await note());
+    gh.status = 200; gh.body = { tag_name: 'v9.9.9', html_url: '' };
+    await ev(panel, `document.querySelector('details').open=true`);
+    ok(await ev(panel, `loadConfig().then(c=>c.updateCheck===true&&document.getElementById('updateCheck').checked)`), 'проверка включена по умолчанию');
+    await flip('updateCheck'); gh.hits = 0;
+    await fresh();
+    ok(gh.hits === 0 && await note() === '' && await ev(panel, `loadConfig().then(c=>c.updateCheck===false)`), 'выключатель выключен: запроса нет', gh.hits);
+    await ev(panel, `chrome.runtime.sendMessage({type:'update'})`);
+    ok(gh.hits === 0, 'фон тоже не спрашивает', gh.hits);
+    await flip('updateCheck'); await sleep(500);
+    ok(gh.hits === 1 && (await note()).endsWith('|https://github.com/Episode-lab/Multi-LLM-Chat-Hub/releases/latest|_blank'), 'включили снова: проверка и строка', gh.hits + ' ' + await note());
+    if (process.env.SHOTS) await shot(panel, process.env.SHOTS + '/update.png');
   }
   if (part === 'controls') {
     const addr = await ev(panel, `(()=>{const a=document.getElementById('addr'),e=document.getElementById('setupError');a.value='abc';document.getElementById('add').requestSubmit();const was=e.textContent;a.value='';a.dispatchEvent(new Event('input'));return [was,e.textContent].join('|')})()`);
