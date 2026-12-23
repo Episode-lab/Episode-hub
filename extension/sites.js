@@ -288,7 +288,8 @@ const DEFAULT_CONFIG = {
   ste: false,           // ASD-STE100
   human: false,         // человеческий стиль (не вместе с ste)
   openMode: 'tabs',     // 'tabs' | 'windows'
-  timeoutSec: 180
+  timeoutSec: 180,
+  updateCheck: true     // раз в сутки спрашивать у GitHub номер новой версии
 };
 
 async function loadConfig() {

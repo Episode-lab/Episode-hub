@@ -1,5 +1,5 @@
 // Фоновый менеджер: открывает чаты, рассылает вопрос, собирает ответы, передаёт их ведущему.
-importScripts('i18n.js', 'sites.js');
+importScripts('i18n.js', 'sites.js', 'update.js');
 
 const POLL = 1500;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -14,7 +14,31 @@ const ready = (async () => {
 })();
 
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
-chrome.alarms.onAlarm.addListener(() => {});      // будит фон, дальше работает `ready`
+chrome.alarms.onAlarm.addListener(a => { if (a.name === 'update') checkUpdate(); });   // 'keep' только будит фон, дальше работает `ready`
+
+// ---------- новая версия ----------
+// Не чаще раза в сутки, и неудачная попытка тоже считается. Ошибки сети молча пропускаем
+const planUpdates = () => chrome.alarms.create('update', { delayInMinutes: 1, periodInMinutes: 24 * 60 });
+chrome.runtime.onInstalled.addListener(planUpdates);
+chrome.runtime.onStartup.addListener(planUpdates);
+let updating = null;
+const checkUpdate = () => (updating ||= doCheckUpdate().catch(() => null).finally(() => { updating = null; }));
+async function doCheckUpdate() {
+  if (!(await loadConfig()).updateCheck) return null;
+  const { update: was } = await chrome.storage.local.get('update'), now = Date.now();
+  if (was && now - was.checkedAt < UPDATE_EVERY && was.checkedAt <= now) return was;
+  const next = { checkedAt: now, latest: was?.latest || '', url: was?.url || '' };
+  await chrome.storage.local.set({ update: next });   // время записываем до запроса: второй запрос в те же сутки не уйдёт
+  try {
+    const r = await fetch(UPDATE_API, { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', headers: { accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(15000) });
+    const j = r.status === 200 ? await r.json() : null;
+    if (typeof j?.tag_name === 'string' && TAG_RE.test(j.tag_name)) {
+      next.latest = j.tag_name.replace(/^v/, ''); next.url = releaseLink(j.html_url);
+      await chrome.storage.local.set({ update: next });
+    }
+  } catch {}
+  return next;
+}
 
 // ---------- вкладки ----------
 const getTab = id => id ? chrome.tabs.get(id).catch(() => null) : Promise.resolve(null);
@@ -554,6 +578,7 @@ const handlers = {
   cancel: async () => { if (state.run?.active) await finish(state.run, 'cancelled'); return { ok: true }; },
   skip: async m => { const f = state.run?.followers[m.id]; if (f) f.skip = true; await save(); return { ok: true }; },
   activate: async m => { await activate(m); return { ok: true }; },
+  update: () => checkUpdate(),
   // Закрываем только вкладки чатов, с которыми работает расширение. Закреплённые не трогаем
   closeAll: async () => {
     if (state.run?.active) await finish(state.run, 'cancelled');
