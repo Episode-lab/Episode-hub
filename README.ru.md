@@ -2,7 +2,7 @@
 
 [English](README.md) · Русский · [Приватность](PRIVACY.md) · [Отказ от ответственности](DISCLAIMER.md)
 
-![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.0-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
+![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.1-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
 **Multi-LLM Chat Hub — бесплатное расширение Chrome с открытым кодом для сравнения ответов нескольких ИИ-чатов (LLM).** В Chrome расширение показано под первым названием — **Episode Hub**.
 
@@ -13,6 +13,20 @@
 *Ключевые слова: Multi-LLM чат, спросить несколько ИИ-чатов сразу, сравнение ответов ChatGPT Claude Gemini Qwen DeepSeek, сравнение LLM, расширение Chrome, боковая панель, Manifest V3, без API-ключей, приватность.*
 
 **Зачем это нужно.** Один вопрос уходит сразу в несколько чатов: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse или сайт чата, который вы добавите. Вы видите каждый ответ в одной панели. Ведущий чат пишет одно общее резюме, поэтому модели можно сравнивать без копирования текста между вкладками.
+
+## Что нового в 1.0.1
+
+<img src="docs/img/whats-new-1.0.1-ru.png" width="360" alt="Панель Episode Hub 1.0.1: строка об обновлении вверху, переключатель «Человеческий стиль», переключатель «Проверять обновления» в настройках">
+
+| Новое | Что делает |
+|---|---|
+| Переключатель **«Человеческий стиль»** | Просит все чаты отвечать живым разговорным языком: без штампов и лишних списков. Включение выключает «Простой язык». Переключатель меняет только просьбу к чатам. |
+| **Проверка обновлений** | Раз в сутки расширение спрашивает у GitHub номер последнего релиза. Если есть версия новее, вверху панели появляется строка со ссылкой. Расширение ничего не скачивает и не устанавливает. Проверку можно выключить в настройках. |
+| **Подсказки** | У каждой кнопки, переключателя и поля в панели есть короткая подсказка. |
+| **Ссылки для входа** | На экране выбора у каждого чата есть ссылка на его сайт, чтобы сначала войти в аккаунт. |
+| **Готовые промпты** | Инструкция и настройки говорят, что встроенные промпты можно заменить своими. |
+
+На картинке — пример строки об обновлении.
 
 ## Поддерживаемые чаты
 
@@ -33,7 +47,7 @@
 **Нужно:** Chrome 116 или новее на компьютере (Windows, macOS или Linux). Другие браузеры на Chromium (Edge, Brave) обычно тоже работают.
 
 ### Шаг 1. Скачайте и распакуйте
-Откройте [страницу Releases](../../releases/latest) и скачайте `episode-hub-1.0.0.zip`. Распакуйте архив в папку, которую вы не удалите (например, `Документы/episode-hub`). Chrome читает расширение из этой папки при каждом запуске.
+Откройте [страницу Releases](../../releases/latest) и скачайте `episode-hub-1.0.1.zip`. Распакуйте архив в папку, которую вы не удалите (например, `Документы/episode-hub`). Chrome читает расширение из этой папки при каждом запуске.
 
 ### Шаг 2. Откройте страницу расширений
 Введите в адресной строке `chrome://extensions` и нажмите Enter.

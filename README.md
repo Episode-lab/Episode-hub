@@ -2,7 +2,7 @@
 
 English · [Русский](README.ru.md) · [Privacy](PRIVACY.md) · [Disclaimer](DISCLAIMER.md)
 
-![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.0-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
+![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.1-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
 **Multi-LLM Chat Hub is a free, open-source Chrome extension for comparing several AI chats (LLMs).** In Chrome the extension is shown under its first name, **Episode Hub**. You write a question in one chat (the leader) and press **Ask all**. The extension sends the same question to the other chats (the followers), collects their answers and passes them to the leader. The leader writes the final summary.
 
@@ -13,6 +13,20 @@ It works in the browser, with the chat sites you are already signed in to. It ne
 **Why use it.** One question goes to several chats: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse or a chat site that you add. You see each answer in one panel. The leader chat writes one summary of all answers, so you can compare models without copying text between tabs.
 
 **Disclaimer.** This project is an experiment. It is provided for information and for personal, non-commercial use, at your own risk and responsibility. Some chat services (ChatGPT, Claude, Gemini, Qwen) forbid automated sending of messages in their terms, and your account may be limited. The extension does not guarantee any result, and the chats' answers may be wrong. See [DISCLAIMER.md](DISCLAIMER.md).
+
+## What is new in 1.0.1
+
+<img src="docs/img/whats-new-1.0.1.png" width="360" alt="Episode Hub 1.0.1 panel: update notice at the top, Human style switch, Check for updates switch in Settings">
+
+| New | What it does |
+|---|---|
+| **Human style** switch | Asks every chat to answer in natural, conversational language: no stock phrases, fewer lists. It turns Plain language off. It changes the request only. |
+| **Update check** | Once a day the extension asks GitHub for the number of the latest release. If a newer one exists, a line with a link appears at the top of the panel. Nothing is downloaded or installed. You can turn it off in Settings. |
+| **Tooltips** | Each button, switch and field in the panel has a short hint. |
+| **Sign-in links** | On the setup screen each chat has a link that opens its site, so you can sign in first. |
+| **Ready-made prompts** | The guide and Settings say that the built-in prompts can be replaced with your own. |
+
+The picture shows an example of the update notice.
 
 ## Supported chats
 
@@ -34,7 +48,7 @@ The extension is not in the Chrome Web Store. Install it by hand. It takes about
 **You need:** Chrome 116 or newer on a computer (Windows, macOS or Linux). Other Chromium browsers (Edge, Brave) usually work too.
 
 ### Step 1. Download and unpack
-Open the [Releases page](../../releases/latest) and download `episode-hub-1.0.0.zip`. Unpack it into a folder that you will not delete (for example `Documents/episode-hub`). Chrome reads the extension from this folder every time it starts.
+Open the [Releases page](../../releases/latest) and download `episode-hub-1.0.1.zip`. Unpack it into a folder that you will not delete (for example `Documents/episode-hub`). Chrome reads the extension from this folder every time it starts.
 
 ### Step 2. Open the extensions page
 Type `chrome://extensions` in the address bar and press Enter.
