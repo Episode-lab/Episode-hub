@@ -6,7 +6,7 @@ English · [Русский](README.ru.md) · [Privacy](PRIVACY.md) · [Disclaime
 
 **Multi-LLM Chat Hub is a free, open-source Chrome extension for comparing several AI chats (LLMs).** In Chrome the extension is shown under its first name, **Episode Hub**. You write a question in one chat (the leader) and press **Ask all**. The extension sends the same question to the other chats (the followers), collects their answers and passes them to the leader. The leader writes the final summary.
 
-It works in the browser, with the chat sites you are already signed in to. It needs no API keys and has no server.
+It works in the browser, with the chat sites you are already signed in to. It needs no API keys and has no server. Its only network request of its own is a daily update check on GitHub, which you can turn off.
 
 *Keywords: multi-LLM chat, ask several AI chats at once, compare ChatGPT Claude Gemini Qwen DeepSeek answers, AI answer comparison, LLM comparison, multi-chat, Chrome side panel extension, Manifest V3, no API key, privacy.*
 
@@ -60,7 +60,7 @@ Click the Episode Hub icon next to the address bar. If you do not see it, press 
 
 ![The Episode Hub panel](docs/img/install-5-panel.png)
 
-**Update:** download the new ZIP, unpack it over the old folder, open `chrome://extensions` and press the reload arrow on the Episode Hub card.
+**Update:** download the new ZIP, unpack it over the old folder, open `chrome://extensions` and press the reload arrow on the Episode Hub card. Chrome does not update a hand-installed extension by itself; the panel tells you when a new release is out (see [Update check](#update-check)).
 
 **Remove:** press **Remove** on the Episode Hub card in `chrome://extensions`. This also erases all its data.
 
@@ -96,6 +96,15 @@ Press the same button to refine the question: the followers continue the same co
 - **Tooltips** next to the controls and settings explain what each one does.
 - **Sign-in links.** Under each chat on the setup screen there is a link that opens the chat site in a new tab, so you can sign in if you have no account yet.
 
+## Update check
+Chrome does not update an extension that you installed by hand. So the panel tells you when a newer release exists.
+
+- Once a day the extension asks the GitHub API for the number of the latest release and compares it with the installed version.
+- If the release is newer, a line appears at the top of the panel: **Update available: X.Y.Z**, a link to the release page and a short hint on how to update.
+- The extension downloads and runs nothing. You update it yourself, as described in [Install](#install).
+- The request carries no cookies and no data about you or your chats. GitHub sees your IP address, as with any web request.
+- To turn it off, open **Settings** in the panel and switch off **Check for updates**. Then no request is made.
+
 ## Permissions
 | Permission | Why |
 |---|---|
@@ -103,11 +112,12 @@ Press the same button to refine the question: the followers continue the same co
 | `tabs`, `tabGroups` | Open the chat tabs and put the followers in one group. |
 | `scripting` | Add the **Ask all** button to a chat page and read the answer. |
 | `sidePanel` | Show the panel on the right. |
-| `alarms` | Keep the background worker awake while a round is running. |
+| `alarms` | Keep the background worker awake while a round is running, and run the daily update check. |
+| `api.github.com` | Ask GitHub for the number of the latest release (update check, can be turned off). |
 | Site access (asked at start) | Only the sites of the chats you ticked. |
 
 ## Privacy and safety
-- The extension has no server and sends nothing to its author. It makes no network requests of its own. See [PRIVACY.md](PRIVACY.md).
+- The extension has no server and sends nothing to its author. Its only network request of its own is the update check: once a day, if the switch is on, it asks GitHub for the latest release number. No user data is sent; GitHub sees your IP address, as with any web request. See [PRIVACY.md](PRIVACY.md).
 - The leader chat receives the other chats' answers, and every follower receives your question and the previous summary. Do not write anything you do not want to show to all the selected sites.
 - Only text is passed on. Files and pictures are not sent.
 - A "I am not a robot" check must be passed by you. The extension does not bypass it.
@@ -117,7 +127,7 @@ Press the same button to refine the question: the followers continue the same co
 - **A follower is very slow.** Choose "In parallel windows" in the settings: Chrome slows down background tabs.
 
 ## Tests
-`tests/e2e.mjs` runs 184 automated checks against a mock chat page (`tests/mock.html`). The tests do not use the real chat sites.
+`tests/e2e.mjs` runs 206 automated checks against a mock chat page (`tests/mock.html`). The tests do not use the real chat sites or the real GitHub API.
 
 ## Licence
 MIT. © 2026 Episode Lab. Site: https://episode-lab.github.io
