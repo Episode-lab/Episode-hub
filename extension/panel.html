@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Episode Hub</title><link rel="icon" type="image/png" href="icons/48.png"><link rel="stylesheet" href="panel.css"></head>
 <body>
 <div class="lang" role="group" aria-label="Язык"><button id="howBtn" class="how" type="button" title="Короткая инструкция: что умеет расширение и как начать.">Как это работает</button><span class="sw"><button data-lang="en" lang="en" title="English">EN</button><button data-lang="ru" lang="ru" title="Русский">RU</button></span></div>
+<p class="small update" id="update" role="status" hidden></p>
 <main id="setup" hidden>
   <h1>Выберите чаты</h1>
   <p>Отметьте от двух до четырёх чатов. Один из них назначьте ведущим: в нём вы пишете вопрос и получаете итог.</p>
@@ -57,6 +58,7 @@
     <textarea id="instruction" rows="6" title="Этот текст расширение добавляет в конец сообщения ведущему. Готовый шаблон уже вписан, его можно заменить."></textarea>
     <button id="resetInstruction" title="Возвращает готовый шаблон. Ваш текст пропадёт.">Вернуть исходный текст</button>
     <label class="switch" title="Ведомые чаты получают итог прошлого вопроса и могут с ним поспорить."><span>Передавать ведомым прошлый итог</span><input type="checkbox" role="switch" id="passPrev"></label>
+    <label class="switch" title="Раз в сутки расширение спрашивает у GitHub номер последней версии. Данные о вас не отправляются. Если версия новее, вверху панели появится ссылка."><span>Проверять обновления</span><input type="checkbox" role="switch" id="updateCheck"></label>
     <label for="openMode">Как открывать ведомые чаты</label>
     <select id="openMode" title="«Во вкладках»: чаты открываются вкладками. «В параллельных окнах»: каждый чат в своём окне рядом."><option value="tabs">Во вкладках</option><option value="windows">В параллельных окнах</option></select>
     <label for="timeoutSec">Сколько секунд ждать расширенного ответа</label>
@@ -96,5 +98,5 @@
   <p class="small links2"><a href="https://github.com/Episode-lab" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a> · <span>Лицензия MIT</span></p>
   <form method="dialog"><button class="main">Закрыть</button></form>
 </dialog>
-<script src="i18n.js"></script><script src="sites.js"></script><script src="panel.js"></script>
+<script src="i18n.js"></script><script src="sites.js"></script><script src="update.js"></script><script src="panel.js"></script>
 </body></html>

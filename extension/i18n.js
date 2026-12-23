@@ -135,6 +135,12 @@ globalThis.EN = {
   'Продолжим: {0}.': 'Will continue: {0}.', 'Новый чат: {0}.': 'New chat: {0}.', 'Новая тема': 'New topic',
   'В ведущем чате есть сообщения, которых ведомые не видели. С галочкой последние из них (до трёх ответов) уйдут на сайты ведомых чатов.': 'The lead chat has messages that the other chats have not seen. If you tick this box, the latest of them (up to three answers) go to the sites of the other chats.',
   '«Новая тема» открывает чистые чаты у всех. Старые разговоры остаются на сайтах.': '“New topic” opens clean chats everywhere. The old conversations stay on the sites.',
-  '\nНе ответили: {0}.': '\nDid not answer: {0}.'
+  '\nНе ответили: {0}.': '\nDid not answer: {0}.',
+  // новая версия
+  'Проверять обновления': 'Check for updates',
+  'Раз в сутки расширение спрашивает у GitHub номер последней версии. Данные о вас не отправляются. Если версия новее, вверху панели появится ссылка.': 'Once a day the extension asks GitHub for the latest version number. No data about you is sent. If the version is newer, a link appears at the top of the panel.',
+  'Доступно обновление: {0}': 'Update available: {0}', 'Страница релиза': 'Release page',
+  'Откроет страницу релиза на GitHub в новой вкладке.': 'Opens the release page on GitHub in a new tab.',
+  'Как обновить: скачайте ZIP, распакуйте его поверх старой папки и нажмите круглую стрелку на карточке Episode Hub в chrome://extensions.': 'How to update: download the ZIP, unpack it over the old folder and press the reload arrow on the Episode Hub card in chrome://extensions.'
 };
 globalThis.T = (s, ...a) => (LANG === 'en' ? EN[s] ?? s : s).replace(/\{(\d)\}/g, (m, i) => a[i] ?? m);

@@ -23,7 +23,7 @@ async function setLang(lang) {
   await saveConfig({ ...saved, lang });
   const fresh = await loadConfig();
   cfg.lang = fresh.lang; cfg.instruction = fresh.instruction; cfg.judgeText = fresh.judgeText;
-  applyLang(); showForm(); $('saved').textContent = '';
+  applyLang(); showForm(); showUpdate(); $('saved').textContent = '';
   if (!$('setup').hidden) showSetup();
   await call('relang').catch(() => {});
   if (!$('work').hidden) { lastView = ''; refresh(); }
@@ -89,7 +89,7 @@ $('start').onclick = $('startSaved').onclick = async () => {
 async function showWork(start = false) {
   $('setup').hidden = true; $('work').hidden = false;
   for (const k of ['openMode', 'timeoutSec', 'customRole']) $(k).value = cfg[k];
-  $('passPrev').checked = cfg.passPrev;
+  $('passPrev').checked = cfg.passPrev; $('updateCheck').checked = cfg.updateCheck;
   showForm();
   report(await call('activate', { screen: screenBox(), start, focus: start }).catch(e => ({ ok: false, error: e.message })));
   refresh(); clearInterval(timer); timer = setInterval(refresh, 2500);
@@ -173,6 +173,7 @@ const textKey = () => cfg.judge ? ['judgeText', JUDGE] : ['instruction', INSTRUC
 $('instruction').onchange = e => { const [key, base] = textKey(); change(key, e.target.value.trim() || base[LANG]); };
 $('resetInstruction').onclick = () => { const [key, base] = textKey(); $('instruction').value = base[LANG]; change(key, base[LANG]); };
 $('passPrev').onchange = e => change('passPrev', e.target.checked);
+$('updateCheck').onchange = async e => { await change('updateCheck', e.target.checked); checkForUpdate(); };
 // Два стиля письма противоречат друг другу: включается один из них
 for (const [k, other] of [['ste', 'human'], ['human', 'ste']]) $(k).onchange = async e => {
   await change(k, e.target.checked);
@@ -206,11 +207,27 @@ $('closeAll').onclick = async e => {
 chrome.storage.onChanged.addListener(ch => {
   const v = ch.config?.newValue;
   if (v && cfg && !$('work').hidden) { cfg.mode = v.mode; cfg.ste = v.ste; cfg.human = v.human; cfg.talk = v.talk; showForm(); }
+  if (ch.update && cfg) { updateInfo = ch.update.newValue || null; showUpdate(); }   // фон проверил версию по расписанию
 });
 $('openMode').onchange = async e => { await change('openMode', e.target.value); report(await call('activate', { screen: screenBox(), start: true })); };
 $('timeoutSec').onchange = e => { const v = Math.min(900, Math.max(30, +e.target.value || 180)); e.target.value = v; change('timeoutSec', v); };
 
-(async () => { cfg = await loadConfig(); applyLang(); cfg.setupDone ? showWork() : showSetup(); })();
+(async () => { cfg = await loadConfig(); applyLang(); cfg.setupDone ? showWork() : showSetup(); checkForUpdate(); })();
+
+// ---------- новая версия: только строка со ссылкой, ничего не скачиваем ----------
+let updateInfo = null;
+async function checkForUpdate() {                  // фон сам решает, пора ли спрашивать GitHub
+  updateInfo = cfg.updateCheck ? await call('update').catch(() => null) : null;
+  showUpdate();
+}
+function showUpdate() {
+  const box = $('update'), v = cfg?.updateCheck && updateInfo ? newerVersion(updateInfo.latest, chrome.runtime.getManifest().version) : '';
+  box.hidden = !v;
+  if (!v) return void box.replaceChildren();
+  box.replaceChildren(el('b', { textContent: T('Доступно обновление: {0}', v) }), ' ',
+    el('a', { href: releaseLink(updateInfo.url), target: '_blank', rel: 'noopener noreferrer', textContent: T('Страница релиза'), title: T('Откроет страницу релиза на GitHub в новой вкладке.') }),
+    el('br'), T('Как обновить: скачайте ZIP, распакуйте его поверх старой папки и нажмите круглую стрелку на карточке Episode Hub в chrome://extensions.'));
+}
 
 // ---------- «Поддержать»: скромная карточка, закрывается навсегда ----------
 const SUPPORT_PREVIEW = false;                     // true только для просмотра карточки поддержки

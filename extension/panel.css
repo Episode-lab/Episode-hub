@@ -67,3 +67,4 @@ dialog ul{margin:4px 0;padding-left:18px;display:flex;flex-direction:column;gap:
 dialog p{font-size:14px}dialog .small{font-size:12px;margin-top:8px}
 dialog a.btn{display:block;text-align:center;border:1px solid var(--brand);border-radius:8px;padding:7px 10px;text-decoration:none;font-weight:600;margin-top:10px}
 dialog a.btn:hover{background:var(--brand);color:var(--on)}
+.update{margin:8px 12px 0;padding:6px 10px;border-left:3px solid var(--good);background:var(--card);border-radius:0 8px 8px 0;overflow-wrap:anywhere}.update b{color:var(--ink)}.update a{color:var(--brand)}
