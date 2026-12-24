@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "Episode Hub: preguntar a todos"
+  },
+  "description": {
+    "message": "Haga una pregunta a varios chats de IA a la vez. El chat principal compara las respuestas y escribe un resumen."
+  },
+  "open": {
+    "message": "Abrir los chats de Episode Hub"
+  }
+}

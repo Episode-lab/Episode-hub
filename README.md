@@ -4,7 +4,7 @@
 
 [Privacy](PRIVACY.md) · [Disclaimer](DISCLAIMER.md)
 
-![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.1-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
+![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.2-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
 **Multi-LLM Chat Hub is a free, open-source Chrome extension for comparing several AI chats (LLMs).** In Chrome the extension is shown under its first name, **Episode Hub**. You write a question in one chat (the leader) and press **Ask all**. The extension sends the same question to the other chats (the followers), collects their answers and passes them to the leader. The leader writes the final summary.
 
@@ -15,6 +15,19 @@ It works in the browser, with the chat sites you are already signed in to. It ne
 **Why use it.** One question goes to several chats: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse or a chat site that you add. You see each answer in one panel. The leader chat writes one summary of all answers, so you can compare models without copying text between tabs.
 
 **Disclaimer.** This project is an experiment. It is provided for information and for personal, non-commercial use, at your own risk and responsibility. Some chat services (ChatGPT, Claude, Gemini, Qwen) forbid automated sending of messages in their terms, and your account may be limited. The extension does not guarantee any result, and the chats' answers may be wrong. See [DISCLAIMER.md](DISCLAIMER.md).
+
+## What is new in 1.0.2
+
+<img src="docs/img/whats-new-1.0.2.png" width="360" alt="Episode Hub 1.0.2 panel: the open language list with seven languages">
+
+| New | What it does |
+|---|---|
+| **Seven interface languages** | The panel, the button on the chat page and the tab group name are available in English, Русский, Українська, Deutsch, Français, Türkçe, Español. |
+| **One language list** | One list at the top of the panel replaces the EN / RU buttons. The choice is saved. |
+| **Browser language at first start** | At first start the extension uses the browser language. If it is not in the list, it uses English. |
+| **Requests to chats in your language** | The lead instruction, the Judge task, the 13 roles and the answer-length, Plain language and Human style requests go to the chats in the selected language. |
+
+The picture shows the language list in the panel.
 
 ## What is new in 1.0.1
 
@@ -50,7 +63,7 @@ The extension is not in the Chrome Web Store. Install it by hand. It takes about
 **You need:** Chrome 116 or newer on a computer (Windows, macOS or Linux). Other Chromium browsers (Edge, Brave) usually work too.
 
 ### Step 1. Download and unpack
-Open the [Releases page](../../releases/latest) and download `episode-hub-1.0.1.zip`. Unpack it into a folder that you will not delete (for example `Documents/episode-hub`). Chrome reads the extension from this folder every time it starts.
+Open the [Releases page](../../releases/latest) and download `episode-hub-1.0.2.zip`. Unpack it into a folder that you will not delete (for example `Documents/episode-hub`). Chrome reads the extension from this folder every time it starts.
 
 ### Step 2. Open the extensions page
 Type `chrome://extensions` in the address bar and press Enter.
@@ -107,7 +120,7 @@ Press the same button to refine the question: the followers continue the same co
 - **Plain language.** Asks all chats to write short, simple sentences.
 - **Human style.** Asks all chats to answer in natural, conversational language: no stock phrases, fewer lists. Turning it on turns Plain language off. It changes the request only; it does not change who wrote the text.
 - **Open all chats / Close all windows** buttons. Pinned tabs stay open.
-- **English and Russian** interface (EN / RU switch in the panel).
+- Interface in **seven languages**: English, Русский, Українська, Deutsch, Français, Türkçe, Español. One list in the panel selects the language. At first start the extension uses the browser language; if it is not in the list, it uses English.
 - Ready-made prompts (the lead instruction, the judge text, 13 roles) are already filled in. You can replace the instruction in the settings, or describe your own role.
 - **Tooltips** next to the controls and settings explain what each one does.
 - **Sign-in links.** Under each chat on the setup screen there is a link that opens the chat site in a new tab, so you can sign in if you have no account yet.

@@ -4,7 +4,7 @@
 
 [Privacidad](PRIVACY.md) · [Descargo de responsabilidad](DISCLAIMER.md)
 
-![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.1-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
+![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.2-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
 **Multi-LLM Chat Hub es una extensión de Chrome gratuita y de código abierto para comparar varios chats de IA (LLM).** En Chrome la extensión aparece con su primer nombre, **Episode Hub**. Usted escribe una pregunta en un chat (el líder) y pulsa **Ask all**. La extensión envía la misma pregunta a los demás chats (los seguidores), recoge sus respuestas y las pasa al líder. El líder escribe el resumen final.
 
@@ -15,6 +15,19 @@ Funciona en el navegador, con los sitios de chat en los que ya ha iniciado sesi�
 **Para qué sirve.** Una pregunta va a varios chats: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse o un sitio de chat que usted añada. Usted ve cada respuesta en un solo panel. El chat líder escribe un resumen de todas las respuestas, de modo que puede comparar modelos sin copiar texto entre pestañas.
 
 **Descargo de responsabilidad.** Este proyecto es un experimento. Se ofrece con fines informativos y para uso personal y no comercial, bajo su propio riesgo y responsabilidad. Algunos servicios de chat (ChatGPT, Claude, Gemini, Qwen) prohíben en sus condiciones el envío automático de mensajes, y su cuenta puede ser limitada. La extensión no garantiza ningún resultado, y las respuestas de los chats pueden ser incorrectas. Consulte [DISCLAIMER.md](DISCLAIMER.md).
+
+## Novedades de la versión 1.0.2
+
+<img src="docs/img/whats-new-1.0.2.png" width="360" alt="Panel de Episode Hub 1.0.2: la lista de idiomas abierta, con siete idiomas">
+
+| Novedad | Qué hace |
+|---|---|
+| **Siete idiomas de interfaz** | El panel, el botón de la página del chat y el nombre del grupo de pestañas están disponibles en: English, Русский, Українська, Deutsch, Français, Türkçe, Español. |
+| **Una sola lista de idiomas** | Una lista en la parte superior del panel sustituye a los botones EN / RU. La elección se guarda. |
+| **Idioma del navegador en el primer inicio** | En el primer inicio, la extensión usa el idioma del navegador. Si no está en la lista, usa el inglés. |
+| **Peticiones a los chats en su idioma** | La instrucción del chat principal, la tarea del juez, los 13 roles y las peticiones de longitud de respuesta, lenguaje sencillo y estilo humano se envían a los chats en el idioma elegido. |
+
+La imagen muestra la lista de idiomas en el panel.
 
 ## Novedades de la versión 1.0.1
 
@@ -50,7 +63,7 @@ La extensión no está en la Chrome Web Store. Instálela a mano. Lleva unos dos
 **Necesita:** Chrome 116 o posterior en un ordenador (Windows, macOS o Linux). Otros navegadores basados en Chromium (Edge, Brave) suelen funcionar también.
 
 ### Paso 1. Descargar y descomprimir
-Abra la [página de Releases](../../releases/latest) y descargue `episode-hub-1.0.1.zip`. Descomprímalo en una carpeta que no vaya a borrar (por ejemplo, `Documents/episode-hub`). Chrome lee la extensión desde esta carpeta cada vez que se inicia.
+Abra la [página de Releases](../../releases/latest) y descargue `episode-hub-1.0.2.zip`. Descomprímalo en una carpeta que no vaya a borrar (por ejemplo, `Documents/episode-hub`). Chrome lee la extensión desde esta carpeta cada vez que se inicia.
 
 ### Paso 2. Abrir la página de extensiones
 Escriba `chrome://extensions` en la barra de direcciones y pulse Enter.
@@ -107,7 +120,7 @@ Pulse el mismo botón para precisar la pregunta: los seguidores continúan las m
 - **Plain language.** Pide a todos los chats que escriban frases cortas y sencillas.
 - **Human style.** Pide a todos los chats que respondan en un lenguaje natural y conversacional: sin frases hechas, con menos listas. Al activarlo se desactiva Plain language. Solo cambia la solicitud; no cambia quién escribió el texto.
 - Botones **Open all chats / Close all windows**. Las pestañas fijadas siguen abiertas.
-- Interfaz en **inglés y ruso** (interruptor EN / RU en el panel).
+- Interfaz en **siete idiomas**: English, Русский, Українська, Deutsch, Français, Türkçe, Español. El idioma se elige en una lista del panel. En el primer inicio, la extensión usa el idioma del navegador; si no está en la lista, usa el inglés.
 - Los prompts predefinidos (la instrucción del líder, el texto del juez, 13 roles) ya están rellenados. Puede sustituir la instrucción en los ajustes o describir su propio rol.
 - La **información sobre herramientas** junto a los controles y los ajustes explica qué hace cada uno.
 - **Enlaces de inicio de sesión.** Bajo cada chat, en la pantalla de configuración, hay un enlace que abre el sitio del chat en una pestaña nueva, para que pueda iniciar sesión si aún no tiene cuenta.

@@ -4,7 +4,7 @@
 
 [Datenschutz](PRIVACY.md) · [Haftungsausschluss](DISCLAIMER.md)
 
-![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.1-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
+![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.2-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
 **Multi-LLM Chat Hub ist eine kostenlose Open-Source-Chrome-Erweiterung zum Vergleichen mehrerer KI-Chats (LLMs).** In Chrome wird die Erweiterung unter ihrem ersten Namen angezeigt: **Episode Hub**. Sie schreiben eine Frage in einen Chat (den Leader) und drücken **Ask all**. Die Erweiterung sendet dieselbe Frage an die anderen Chats (die Follower), sammelt deren Antworten und gibt sie an den Leader weiter. Der Leader schreibt die abschließende Zusammenfassung.
 
@@ -15,6 +15,19 @@ Sie arbeitet im Browser, mit den Chat-Seiten, bei denen Sie bereits angemeldet s
 **Wozu sie dient.** Eine Frage geht an mehrere Chats: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse oder eine Chat-Seite, die Sie selbst hinzufügen. Sie sehen jede Antwort in einem Panel. Der Leader-Chat schreibt eine Zusammenfassung aller Antworten. So können Sie Modelle vergleichen, ohne Text zwischen Tabs zu kopieren.
 
 **Haftungsausschluss.** Dieses Projekt ist ein Experiment. Es wird zur Information und zur persönlichen, nicht kommerziellen Nutzung bereitgestellt, auf eigenes Risiko und eigene Verantwortung. Einige Chat-Dienste (ChatGPT, Claude, Gemini, Qwen) verbieten in ihren Bedingungen das automatische Senden von Nachrichten, und Ihr Konto kann eingeschränkt werden. Die Erweiterung garantiert kein Ergebnis, und die Antworten der Chats können falsch sein. Siehe [DISCLAIMER.md](DISCLAIMER.md).
+
+## Neu in 1.0.2
+
+<img src="docs/img/whats-new-1.0.2.png" width="360" alt="Episode-Hub-1.0.2-Panel: die geöffnete Sprachliste mit sieben Sprachen">
+
+| Neu | Was es tut |
+|---|---|
+| **Sieben Oberflächensprachen** | Das Panel, die Schaltfläche auf der Chatseite und der Name der Tabgruppe sind verfügbar in: English, Русский, Українська, Deutsch, Français, Türkçe, Español. |
+| **Eine Sprachliste** | Eine Liste oben im Panel ersetzt die Schaltflächen EN / RU. Die Auswahl wird gespeichert. |
+| **Browsersprache beim ersten Start** | Beim ersten Start verwendet die Erweiterung die Browsersprache. Steht sie nicht in der Liste, verwendet sie Englisch. |
+| **Anfragen an die Chats in Ihrer Sprache** | Die Anweisung für den Hauptchat, die Aufgabe für den Richter, die 13 Rollen und die Bitten zu Antwortlänge, einfacher Sprache und natürlichem Stil gehen in der gewählten Sprache an die Chats. |
+
+Das Bild zeigt die Sprachliste im Panel.
 
 ## Neu in 1.0.1
 
@@ -50,7 +63,7 @@ Die Erweiterung ist nicht im Chrome Web Store. Installieren Sie sie von Hand. Da
 **Sie benötigen:** Chrome 116 oder neuer auf einem Computer (Windows, macOS oder Linux). Andere Chromium-Browser (Edge, Brave) funktionieren meist ebenfalls.
 
 ### Schritt 1. Herunterladen und entpacken
-Öffnen Sie die [Releases-Seite](../../releases/latest) und laden Sie `episode-hub-1.0.1.zip` herunter. Entpacken Sie die Datei in einen Ordner, den Sie nicht löschen werden (zum Beispiel `Documents/episode-hub`). Chrome liest die Erweiterung bei jedem Start aus diesem Ordner.
+Öffnen Sie die [Releases-Seite](../../releases/latest) und laden Sie `episode-hub-1.0.2.zip` herunter. Entpacken Sie die Datei in einen Ordner, den Sie nicht löschen werden (zum Beispiel `Documents/episode-hub`). Chrome liest die Erweiterung bei jedem Start aus diesem Ordner.
 
 ### Schritt 2. Die Erweiterungsseite öffnen
 Geben Sie `chrome://extensions` in die Adressleiste ein und drücken Sie Enter.
@@ -107,7 +120,7 @@ Drücken Sie dieselbe Schaltfläche, um die Frage zu präzisieren: Die Follower 
 - **Plain language.** Bittet alle Chats, kurze, einfache Sätze zu schreiben.
 - **Human style.** Bittet alle Chats, in natürlicher, gesprochener Sprache zu antworten: keine Floskeln, weniger Listen. Das Einschalten schaltet Plain language aus. Es ändert nur die Anfrage; es ändert nicht, wer den Text geschrieben hat.
 - Schaltflächen **Open all chats / Close all windows**. Angeheftete Tabs bleiben geöffnet.
-- Oberfläche auf **Englisch und Russisch** (Schalter EN / RU im Panel).
+- Oberfläche in **sieben Sprachen**: English, Русский, Українська, Deutsch, Français, Türkçe, Español. Die Sprache wählen Sie in einer Liste im Panel. Beim ersten Start verwendet die Erweiterung die Browsersprache; steht sie nicht in der Liste, verwendet sie Englisch.
 - Fertige Prompts (die Leader-Anweisung, der Judge-Text, 13 Rollen) sind bereits ausgefüllt. Sie können die Anweisung in den Einstellungen ersetzen oder Ihre eigene Rolle beschreiben.
 - **Tooltips** neben den Bedienelementen und Einstellungen erklären, was jedes davon tut.
 - **Anmelde-Links.** Unter jedem Chat auf dem Einrichtungsbildschirm gibt es einen Link, der die Chat-Seite in einem neuen Tab öffnet, damit Sie sich anmelden können, falls Sie noch kein Konto haben.

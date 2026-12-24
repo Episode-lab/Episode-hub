@@ -221,7 +221,8 @@ const ROLES = [
     en: { name: "Critic", task: "Find the strongest objections and the conditions under which the idea will not work.", judge: "Objections to the substance, not nitpicking." } }
 ];
 const activeRole = cfg => cfg.roleOn ? (cfg.role === 'custom' ? { custom: cfg.customRole } : { id: cfg.role }) : null;
-const roleText = (role, part) => !role ? '' : role.custom !== undefined ? (part === 'task' ? role.custom.trim() : '') : ROLES.find(x => x.id === role.id)?.[LANG][part] || '';
+const roleOf = x => x[LANG] || I18N[LANG]?.roles?.[x.id] || x.en;
+const roleText = (role, part) => { if (!role) return ''; if (role.custom !== undefined) return part === 'task' ? role.custom.trim() : ''; const x = ROLES.find(x => x.id === role.id); return x ? roleOf(x)[part] : ''; };
 
 // Прежние тексты по умолчанию: если человек их не менял, заменяем новыми
 const OLD_INSTRUCTIONS = [`Ниже вопрос и ответы других нейросетей. Сначала реши вопрос сам. Затем сравни ответы: где они согласны, где расходятся и кто прав. Не считай мнение большинства доказательством. Отметь факты, которые нужно проверить. В конце дай один ясный итог.`, `Below are a question and answers from other AIs. First solve the question yourself. Then compare the answers: where they agree, where they differ and who is right. Do not treat the majority opinion as proof. Mark the facts that need checking. Finish with one clear conclusion.`];
@@ -269,6 +270,8 @@ const PROMPTS = {
     human: 'Write in natural, conversational language, the way a knowledgeable friend explains something. Mix short and longer sentences. Do not open with stock phrases such as “Sure!” or “Great question!”, and do not close with a recap or an offer to help more. Avoid heavy lists and headings: where you can, write plain connected text. Do not state what you do not know: say “I am not sure” instead. Do not change code, quotations or names.'
   }
 };
+// Тексты остальных языков лежат в lang/<код>.js
+for (const [code, d] of Object.entries(I18N)) { INSTRUCTIONS[code] = d.instruction; JUDGE[code] = d.judge; PROMPTS[code] = d.prompts; }
 const formOf = (who, mode, ste, human) => [PROMPTS[LANG][who][mode], ste ? PROMPTS[LANG].ste : '', human ? PROMPTS[LANG].human : ''].filter(Boolean).join('\n');
 
 const DEFAULT_CONFIG = {
@@ -305,7 +308,10 @@ async function loadConfig() {
     if (c.leaderId === own.id) c.leaderId = p.id;
     c.chats = c.chats.filter(x => x !== own);
   }
-  if (!['en', 'ru'].includes(c.lang)) c.lang = 'en';   // по умолчанию английский
+  if (!LANGS[c.lang]) {   // первый запуск: язык браузера; если его нет в списке — английский
+    const ui = (chrome.i18n?.getUILanguage?.() || '').slice(0, 2).toLowerCase();
+    c.lang = LANGS[ui] ? ui : 'en';
+  }
   if ([...Object.values(INSTRUCTIONS), ...OLD_INSTRUCTIONS].includes(c.instruction)) c.instruction = INSTRUCTIONS[c.lang];   // свой текст не трогаем
   if (Object.values(JUDGE).includes(c.judgeText)) c.judgeText = JUDGE[c.lang];
   if (c.role !== 'custom' && !ROLES.some(x => x.id === c.role)) c.role = 'researcher';

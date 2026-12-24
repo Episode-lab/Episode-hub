@@ -15,8 +15,8 @@ const texts = [];                                  // исходные русс�
 function applyLang() {
   document.documentElement.lang = LANG;
   for (const [s, set] of texts) set(T(s));
-  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === LANG);
-  $('role').replaceChildren(...ROLES.map(x => el('option', { value: x.id, textContent: x[LANG].name })), el('option', { value: 'custom', textContent: T('Своя роль…') }));
+  $('lang').value = LANG;
+  $('role').replaceChildren(...ROLES.map(x => el('option', { value: x.id, textContent: roleOf(x).name })), el('option', { value: 'custom', textContent: T('Своя роль…') }));
 }
 async function setLang(lang) {
   const saved = await loadConfig();                // несохранённый выбор чатов не теряем
@@ -28,7 +28,8 @@ async function setLang(lang) {
   await call('relang').catch(() => {});
   if (!$('work').hidden) { lastView = ''; refresh(); }
 }
-for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => setLang(b.dataset.lang);
+$('lang').replaceChildren(...Object.entries(LANGS).map(([code, name]) => el('option', { value: code, lang: code, textContent: name })));
+$('lang').onchange = e => setLang(e.target.value);
 $('howBtn').onclick = () => $('how').showModal();
 
 // текст, цвет точки, действие, пояснение

@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "Episode Hub : demander à tous"
+  },
+  "description": {
+    "message": "Posez une question à plusieurs chats d’IA à la fois. Le chat principal compare les réponses et rédige une synthèse."
+  },
+  "open": {
+    "message": "Ouvrir les chats Episode Hub"
+  }
+}

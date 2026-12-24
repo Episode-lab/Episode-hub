@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "Episode Hub: Alle fragen"
+  },
+  "description": {
+    "message": "Eine Frage an mehrere KI-Chats zugleich. Der Hauptchat vergleicht die Antworten und schreibt eine Zusammenfassung."
+  },
+  "open": {
+    "message": "Episode Hub-Chats öffnen"
+  }
+}

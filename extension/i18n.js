@@ -1,5 +1,7 @@
 // Переводы. Ключ — русский текст. Ошибки хранятся по-русски и переводятся при показе: T('текст', значения для {0}, {1}).
+// Английский — в таблице EN ниже. Остальные языки — в файлах lang/<код>.js, их список — в lang/list.js.
 globalThis.LANG ??= 'en';
+globalThis.I18N ??= {};
 globalThis.EN = {
   'Episode Hub задаёт один вопрос сразу нескольким ИИ-чатам и собирает ответы в один итог.': 'Episode Hub asks several AI chats the same question at once and collects the answers into one summary.',
   'Что умеет': 'What it does', 'Как начать': 'How to start',
@@ -143,4 +145,9 @@ globalThis.EN = {
   'Откроет страницу релиза на GitHub в новой вкладке.': 'Opens the release page on GitHub in a new tab.',
   'Как обновить: скачайте ZIP, распакуйте его поверх старой папки и нажмите круглую стрелку на карточке Episode Hub в chrome://extensions.': 'How to update: download the ZIP, unpack it over the old folder and press the reload arrow on the Episode Hub card in chrome://extensions.'
 };
-globalThis.T = (s, ...a) => (LANG === 'en' ? EN[s] ?? s : s).replace(/\{(\d)\}/g, (m, i) => a[i] ?? m);
+// Языки для выбора в панели: код и название на самом языке
+globalThis.LANGS = { en: 'English', ru: 'Русский', ...Object.fromEntries(Object.entries(I18N).map(([code, d]) => [code, d.name])) };
+// Нет перевода — показываем английский текст
+globalThis.T = (s, ...a) => (LANG === 'ru' ? s : (LANG === 'en' ? EN : I18N[LANG]?.strings)?.[s] ?? EN[s] ?? s).replace(/\{(\d)\}/g, (m, i) => a[i] ?? m);
+// Один текст на всех языках: чтобы узнать свою метку, на каком бы языке её ни написали
+globalThis.TALL = s => [s, EN[s], ...Object.values(I18N).map(d => d.strings?.[s])].filter(Boolean);

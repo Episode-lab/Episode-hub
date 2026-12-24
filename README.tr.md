@@ -4,7 +4,7 @@
 
 [Gizlilik](PRIVACY.md) · [Sorumluluk reddi](DISCLAIMER.md)
 
-![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.1-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
+![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.2-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
 **Multi-LLM Chat Hub, birden fazla yapay zekâ sohbetini (LLM) karşılaştırmak için ücretsiz, açık kaynaklı bir Chrome eklentisidir.** Chrome'da eklenti ilk adıyla görünür: **Episode Hub**. Bir sohbete (lider) soru yazarsınız ve **Ask all** düğmesine basarsınız. Eklenti aynı soruyu diğer sohbetlere (takipçiler) gönderir, yanıtlarını toplar ve lidere iletir. Lider son özeti yazar.
 
@@ -15,6 +15,19 @@ Eklenti tarayıcıda, zaten oturum açtığınız sohbet siteleriyle çalışır
 **Ne işe yarar.** Bir soru birkaç sohbete gider: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse veya sizin eklediğiniz bir sohbet sitesi. Her yanıtı tek bir panelde görürsünüz. Lider sohbet, tüm yanıtların tek bir özetini yazar. Böylece sekmeler arasında metin kopyalamadan modelleri karşılaştırabilirsiniz.
 
 **Sorumluluk reddi.** Bu proje bir deneydir. Bilgi amacıyla ve kişisel, ticari olmayan kullanım için, kendi riskinizle ve sorumluluğunuzda sunulur. Bazı sohbet hizmetleri (ChatGPT, Claude, Gemini, Qwen) şartlarında mesajların otomatik gönderilmesini yasaklar ve hesabınız kısıtlanabilir. Eklenti hiçbir sonucu garanti etmez ve sohbetlerin yanıtları yanlış olabilir. Bkz. [DISCLAIMER.md](DISCLAIMER.md).
+
+## 1.0.2 sürümündeki yenilikler
+
+<img src="docs/img/whats-new-1.0.2.png" width="360" alt="Episode Hub 1.0.2 paneli: yedi dilli açık dil listesi">
+
+| Yenilik | Ne yapar |
+|---|---|
+| **Yedi arayüz dili** | Panel, sohbet sayfasındaki düğme ve sekme grubunun adı şu dillerde kullanılabilir: English, Русский, Українська, Deutsch, Français, Türkçe, Español. |
+| **Tek dil listesi** | Panelin üstündeki tek liste, EN / RU düğmelerinin yerini aldı. Seçim kaydedilir. |
+| **İlk açılışta tarayıcı dili** | İlk açılışta uzantı tarayıcı dilini kullanır. Bu dil listede yoksa İngilizceyi kullanır. |
+| **Sohbetlere sizin dilinizde istekler** | Ana sohbet talimatı, hakem görevi, 13 rol ve yanıt uzunluğu, sade dil ve doğal üslup istekleri sohbetlere seçilen dilde gönderilir. |
+
+Resim, paneldeki dil listesini gösterir.
 
 ## 1.0.1 sürümündeki yenilikler
 
@@ -50,7 +63,7 @@ Eklenti Chrome Web Store'da yoktur. Elle kurun. Yaklaşık iki dakika sürer ve 
 **Gerekenler:** Bilgisayarda (Windows, macOS veya Linux) Chrome 116 veya daha yeni. Diğer Chromium tarayıcıları (Edge, Brave) genellikle çalışır.
 
 ### Adım 1. İndirin ve arşivden çıkarın
-[Releases sayfasını](../../releases/latest) açın ve `episode-hub-1.0.1.zip` dosyasını indirin. Dosyayı silmeyeceğiniz bir klasöre çıkarın (örneğin `Documents/episode-hub`). Chrome, eklentiyi her başlatıldığında bu klasörden okur.
+[Releases sayfasını](../../releases/latest) açın ve `episode-hub-1.0.2.zip` dosyasını indirin. Dosyayı silmeyeceğiniz bir klasöre çıkarın (örneğin `Documents/episode-hub`). Chrome, eklentiyi her başlatıldığında bu klasörden okur.
 
 ### Adım 2. Eklentiler sayfasını açın
 Adres çubuğuna `chrome://extensions` yazın ve Enter'a basın.
@@ -107,7 +120,7 @@ Soruyu netleştirmek için aynı düğmeye basın: takipçiler aynı konuşmalar
 - **Plain language.** Tüm sohbetlerden kısa, basit cümleler yazmasını ister.
 - **Human style.** Tüm sohbetlerden doğal, konuşma diliyle yanıt vermesini ister: kalıp ifadeler yok, daha az liste. Açmak, Plain language'ı kapatır. Yalnızca isteği değiştirir; metni kimin yazdığını değiştirmez.
 - **Open all chats / Close all windows** düğmeleri. Sabitlenmiş sekmeler açık kalır.
-- **İngilizce ve Rusça** arayüz (panelde EN / RU anahtarı).
+- **Yedi dilde** arayüz: English, Русский, Українська, Deutsch, Français, Türkçe, Español. Dil, paneldeki tek bir listeden seçilir. İlk açılışta uzantı tarayıcı dilini kullanır; bu dil listede yoksa İngilizceyi kullanır.
 - Hazır istemler (lider talimatı, hakem metni, 13 rol) önceden doldurulmuştur. Talimatı ayarlarda değiştirebilir veya kendi rolünüzü tanımlayabilirsiniz.
 - Kontrollerin ve ayarların yanındaki **araç ipuçları**, her birinin ne yaptığını açıklar.
 - **Oturum açma bağlantıları.** Kurulum ekranında her sohbetin altında, sohbet sitesini yeni sekmede açan bir bağlantı vardır; henüz hesabınız yoksa oturum açabilirsiniz.

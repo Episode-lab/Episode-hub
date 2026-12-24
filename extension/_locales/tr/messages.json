@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "Episode Hub: hepsine sor"
+  },
+  "description": {
+    "message": "Bir soruyu aynı anda birkaç yapay zekâ sohbetine sorun. Ana sohbet yanıtları karşılaştırır ve özet yazar."
+  },
+  "open": {
+    "message": "Episode Hub sohbetlerini aç"
+  }
+}

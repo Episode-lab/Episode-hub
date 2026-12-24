@@ -1,5 +1,6 @@
 // Фоновый менеджер: открывает чаты, рассылает вопрос, собирает ответы, передаёт их ведущему.
-importScripts('i18n.js', 'sites.js', 'update.js');
+importScripts('lang/list.js');
+importScripts(...LANG_FILES, 'i18n.js', 'sites.js', 'update.js');
 
 const POLL = 1500;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -98,7 +99,7 @@ async function doActivate({ screen, start, focus }) {
   sendRoles();
   followSoon();
 }
-const ourGroups = async () => (await chrome.tabGroups.query({})).filter(g => ['Ведомые', EN['Ведомые']].includes(g.title));
+const ourGroups = async () => (await chrome.tabGroups.query({})).filter(g => TALL('Ведомые').includes(g.title));
 async function groupTabs(lead, tabs) {
   const tabIds = tabs.filter(t => t.windowId === lead.windowId && !t.pinned).map(t => t.id);
   if (!tabIds.length) return;
@@ -122,7 +123,7 @@ async function spread(lead, tabs, scr) {
 // ---------- общение со страницей ----------
 const withTimeout = (p, ms) => Promise.race([p, sleep(ms).then(() => { throw new Error('Страница не отвечает'); })]);
 async function inject(tabId) {
-  await withTimeout(chrome.scripting.executeScript({ target: { tabId }, files: ['i18n.js', 'content.js'] }), 15000);
+  await withTimeout(chrome.scripting.executeScript({ target: { tabId }, files: ['lang/list.js', ...LANG_FILES, 'i18n.js', 'content.js'] }), 15000);
 }
 async function ask(tabId, msg, ms = 10000) {
   try { await withTimeout(chrome.tabs.sendMessage(tabId, { type: 'ping' }, { frameId: 0 }), 5000); }

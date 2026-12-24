@@ -24,7 +24,7 @@ else { c.innerHTML = '<textarea placeholder="Ask"></textarea><button aria-label=
   if (kind === 3) { btn.onclick = null; requestAnimationFrame(() => setTimeout(() => btn.onclick = press, 800)); } }   // кнопка «оживает» после кадра
 function solve(t) {
   const users = msgs.filter(m => m.r === 'u').map(m => m.t).join('\n');
-  if (/=== (ОТВЕТ|ANSWER)/.test(t)) return 'ИТОГ по ответам: ' + (t.match(/осталось \d/g) || []).join(', ');
+  if (/=== \p{L}+ [A-Z\d]/u.test(t)) return 'ИТОГ по ответам: ' + (t.match(/осталось \d/g) || []).join(', ');
   let n = 5; if (/отдал одно/.test(users)) n--; if (/потерялось/.test(users)) n--;
   return (kind === 3 ? 'C' : 'B') + ': осталось ' + n + '; сообщений в сессии ' + msgs.filter(m => m.r === 'u').length;
 }
