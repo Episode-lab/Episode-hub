@@ -1,6 +1,8 @@
 # Multi-LLM Chat Hub: ask ChatGPT, Claude, Gemini, Qwen and DeepSeek at once
 
-English · [Русский](README.ru.md) · [Privacy](PRIVACY.md) · [Disclaimer](DISCLAIMER.md)
+**English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Türkçe](README.tr.md) · [Español](README.es.md)
+
+[Privacy](PRIVACY.md) · [Disclaimer](DISCLAIMER.md)
 
 ![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.1-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
