@@ -2,7 +2,7 @@
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Türkçe** · [Español](README.es.md)
 
-[Gizlilik](PRIVACY.md) · [Sorumluluk reddi](DISCLAIMER.md)
+[Gizlilik](PRIVACY.tr.md) · [Sorumluluk reddi](DISCLAIMER.tr.md)
 
 ![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.2-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
@@ -14,7 +14,7 @@ Eklenti tarayıcıda, zaten oturum açtığınız sohbet siteleriyle çalışır
 
 **Ne işe yarar.** Bir soru birkaç sohbete gider: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse veya sizin eklediğiniz bir sohbet sitesi. Her yanıtı tek bir panelde görürsünüz. Lider sohbet, tüm yanıtların tek bir özetini yazar. Böylece sekmeler arasında metin kopyalamadan modelleri karşılaştırabilirsiniz.
 
-**Sorumluluk reddi.** Bu proje bir deneydir. Bilgi amacıyla ve kişisel, ticari olmayan kullanım için, kendi riskinizle ve sorumluluğunuzda sunulur. Bazı sohbet hizmetleri (ChatGPT, Claude, Gemini, Qwen) şartlarında mesajların otomatik gönderilmesini yasaklar ve hesabınız kısıtlanabilir. Eklenti hiçbir sonucu garanti etmez ve sohbetlerin yanıtları yanlış olabilir. Bkz. [DISCLAIMER.md](DISCLAIMER.md).
+**Sorumluluk reddi.** Bu proje bir deneydir. Bilgi amacıyla ve kişisel, ticari olmayan kullanım için, kendi riskinizle ve sorumluluğunuzda sunulur. Bazı sohbet hizmetleri (ChatGPT, Claude, Gemini, Qwen) şartlarında mesajların otomatik gönderilmesini yasaklar ve hesabınız kısıtlanabilir. Eklenti hiçbir sonucu garanti etmez ve sohbetlerin yanıtları yanlış olabilir. Bkz. [DISCLAIMER.md](DISCLAIMER.tr.md).
 
 ## 1.0.2 sürümündeki yenilikler
 
@@ -146,7 +146,7 @@ Chrome, elle kurduğunuz bir eklentiyi güncellemez. Bu yüzden panel, daha yeni
 | Site erişimi (başlangıçta sorulur) | Yalnızca işaretlediğiniz sohbetlerin siteleri. |
 
 ## Gizlilik ve güvenlik
-- Eklentinin sunucusu yoktur ve yazarına hiçbir şey göndermez. Kendi yaptığı tek ağ isteği güncelleme denetimidir: günde bir kez, anahtar açıksa GitHub'dan en son sürümün numarasını ister. Kullanıcı verisi gönderilmez; GitHub, her web isteğinde olduğu gibi IP adresinizi görür. Bkz. [PRIVACY.md](PRIVACY.md).
+- Eklentinin sunucusu yoktur ve yazarına hiçbir şey göndermez. Kendi yaptığı tek ağ isteği güncelleme denetimidir: günde bir kez, anahtar açıksa GitHub'dan en son sürümün numarasını ister. Kullanıcı verisi gönderilmez; GitHub, her web isteğinde olduğu gibi IP adresinizi görür. Bkz. [PRIVACY.md](PRIVACY.tr.md).
 - Lider sohbet diğer sohbetlerin yanıtlarını alır, her takipçi ise sorunuzu ve önceki özeti alır. Seçilen tüm sitelere göstermek istemediğiniz hiçbir şeyi yazmayın.
 - Yalnızca metin iletilir. Dosyalar ve resimler gönderilmez.
 - "Ben robot değilim" denetimini sizin geçmeniz gerekir. Eklenti bunu atlatmaz.

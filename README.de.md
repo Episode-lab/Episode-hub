@@ -2,7 +2,7 @@
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · **Deutsch** · [Français](README.fr.md) · [Türkçe](README.tr.md) · [Español](README.es.md)
 
-[Datenschutz](PRIVACY.md) · [Haftungsausschluss](DISCLAIMER.md)
+[Datenschutz](PRIVACY.de.md) · [Haftungsausschluss](DISCLAIMER.de.md)
 
 ![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.2-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
@@ -14,7 +14,7 @@ Sie arbeitet im Browser, mit den Chat-Seiten, bei denen Sie bereits angemeldet s
 
 **Wozu sie dient.** Eine Frage geht an mehrere Chats: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse oder eine Chat-Seite, die Sie selbst hinzufügen. Sie sehen jede Antwort in einem Panel. Der Leader-Chat schreibt eine Zusammenfassung aller Antworten. So können Sie Modelle vergleichen, ohne Text zwischen Tabs zu kopieren.
 
-**Haftungsausschluss.** Dieses Projekt ist ein Experiment. Es wird zur Information und zur persönlichen, nicht kommerziellen Nutzung bereitgestellt, auf eigenes Risiko und eigene Verantwortung. Einige Chat-Dienste (ChatGPT, Claude, Gemini, Qwen) verbieten in ihren Bedingungen das automatische Senden von Nachrichten, und Ihr Konto kann eingeschränkt werden. Die Erweiterung garantiert kein Ergebnis, und die Antworten der Chats können falsch sein. Siehe [DISCLAIMER.md](DISCLAIMER.md).
+**Haftungsausschluss.** Dieses Projekt ist ein Experiment. Es wird zur Information und zur persönlichen, nicht kommerziellen Nutzung bereitgestellt, auf eigenes Risiko und eigene Verantwortung. Einige Chat-Dienste (ChatGPT, Claude, Gemini, Qwen) verbieten in ihren Bedingungen das automatische Senden von Nachrichten, und Ihr Konto kann eingeschränkt werden. Die Erweiterung garantiert kein Ergebnis, und die Antworten der Chats können falsch sein. Siehe [DISCLAIMER.md](DISCLAIMER.de.md).
 
 ## Neu in 1.0.2
 
@@ -146,7 +146,7 @@ Chrome aktualisiert keine Erweiterung, die Sie von Hand installiert haben. Desha
 | Zugriff auf Seiten (wird beim Start abgefragt) | Nur die Seiten der Chats, die Sie angehakt haben. |
 
 ## Datenschutz und Sicherheit
-- Die Erweiterung hat keinen Server und sendet nichts an ihren Autor. Ihre einzige eigene Netzwerkanfrage ist die Update-Prüfung: Einmal am Tag, wenn der Schalter eingeschaltet ist, fragt sie GitHub nach der Nummer des neuesten Releases. Es werden keine Nutzerdaten gesendet; GitHub sieht Ihre IP-Adresse, wie bei jeder Webanfrage. Siehe [PRIVACY.md](PRIVACY.md).
+- Die Erweiterung hat keinen Server und sendet nichts an ihren Autor. Ihre einzige eigene Netzwerkanfrage ist die Update-Prüfung: Einmal am Tag, wenn der Schalter eingeschaltet ist, fragt sie GitHub nach der Nummer des neuesten Releases. Es werden keine Nutzerdaten gesendet; GitHub sieht Ihre IP-Adresse, wie bei jeder Webanfrage. Siehe [PRIVACY.md](PRIVACY.de.md).
 - Der Leader-Chat erhält die Antworten der anderen Chats, und jeder Follower erhält Ihre Frage und die vorherige Zusammenfassung. Schreiben Sie nichts, was Sie nicht allen ausgewählten Seiten zeigen möchten.
 - Es wird nur Text weitergegeben. Dateien und Bilder werden nicht gesendet.
 - Eine Prüfung "Ich bin kein Roboter" müssen Sie selbst bestehen. Die Erweiterung umgeht sie nicht.

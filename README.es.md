@@ -2,7 +2,7 @@
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Türkçe](README.tr.md) · **Español**
 
-[Privacidad](PRIVACY.md) · [Descargo de responsabilidad](DISCLAIMER.md)
+[Privacidad](PRIVACY.es.md) · [Descargo de responsabilidad](DISCLAIMER.es.md)
 
 ![Chrome extension](https://img.shields.io/badge/Chrome_extension-Manifest_V3-E8761F) ![Chrome](https://img.shields.io/badge/Chrome-116%2B-2d2d2d) ![Version](https://img.shields.io/badge/version-1.0.2-E8761F) [![License: MIT](https://img.shields.io/badge/license-MIT-2d2d2d)](LICENSE) ![No server](https://img.shields.io/badge/server-none-2d2d2d) ![Experiment](https://img.shields.io/badge/status-experiment-8a8a8a)
 
@@ -14,7 +14,7 @@ Funciona en el navegador, con los sitios de chat en los que ya ha iniciado sesi�
 
 **Para qué sirve.** Una pregunta va a varios chats: ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse o un sitio de chat que usted añada. Usted ve cada respuesta en un solo panel. El chat líder escribe un resumen de todas las respuestas, de modo que puede comparar modelos sin copiar texto entre pestañas.
 
-**Descargo de responsabilidad.** Este proyecto es un experimento. Se ofrece con fines informativos y para uso personal y no comercial, bajo su propio riesgo y responsabilidad. Algunos servicios de chat (ChatGPT, Claude, Gemini, Qwen) prohíben en sus condiciones el envío automático de mensajes, y su cuenta puede ser limitada. La extensión no garantiza ningún resultado, y las respuestas de los chats pueden ser incorrectas. Consulte [DISCLAIMER.md](DISCLAIMER.md).
+**Descargo de responsabilidad.** Este proyecto es un experimento. Se ofrece con fines informativos y para uso personal y no comercial, bajo su propio riesgo y responsabilidad. Algunos servicios de chat (ChatGPT, Claude, Gemini, Qwen) prohíben en sus condiciones el envío automático de mensajes, y su cuenta puede ser limitada. La extensión no garantiza ningún resultado, y las respuestas de los chats pueden ser incorrectas. Consulte [DISCLAIMER.md](DISCLAIMER.es.md).
 
 ## Novedades de la versión 1.0.2
 
@@ -146,7 +146,7 @@ Chrome no actualiza una extensión que usted instaló a mano. Por eso el panel l
 | Acceso a sitios (se pide al iniciar) | Solo los sitios de los chats que haya marcado. |
 
 ## Privacidad y seguridad
-- La extensión no tiene servidor y no envía nada a su autor. Su única solicitud de red propia es la comprobación de actualizaciones: una vez al día, si el interruptor está activado, pide a GitHub el número de la última versión. No se envían datos del usuario; GitHub ve su dirección IP, como en cualquier solicitud web. Consulte [PRIVACY.md](PRIVACY.md).
+- La extensión no tiene servidor y no envía nada a su autor. Su única solicitud de red propia es la comprobación de actualizaciones: una vez al día, si el interruptor está activado, pide a GitHub el número de la última versión. No se envían datos del usuario; GitHub ve su dirección IP, como en cualquier solicitud web. Consulte [PRIVACY.md](PRIVACY.es.md).
 - El chat líder recibe las respuestas de los demás chats, y cada seguidor recibe su pregunta y el resumen anterior. No escriba nada que no quiera mostrar a todos los sitios seleccionados.
 - Solo se transmite texto. No se envían archivos ni imágenes.
 - Una verificación de "No soy un robot" debe superarla usted. La extensión no la evita.
